@@ -24,6 +24,10 @@ mini_mean <- mean_coi_results("subselection")
 ## Full panel
 
 ```{r}
+param_kable(full_mean)
+```
+
+```{r}
 #| fig-cap: "Simulated versus estimated population mean COI. Each point is a population. The line is equality."
 #| fig-width: 8
 #| fig-height: 6.5
@@ -45,6 +49,10 @@ plot_mean_mae_by_level(full_mean)
 ```
 
 ## 15-target panel
+
+```{r}
+param_kable(mini_mean)
+```
 
 ```{r}
 #| fig-cap: "Simulated versus estimated population mean COI. Each point is a population. The line is equality."

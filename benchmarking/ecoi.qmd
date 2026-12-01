@@ -22,6 +22,10 @@ mini_ecoi <- ecoi_results("subselection")
 ## Full panel
 
 ```{r}
+param_kable(full_ecoi)
+```
+
+```{r}
 #| fig-cap: "MOIRE effective COI against the simulated effective COI. The line is equality."
 #| fig-width: 6.5
 #| fig-height: 5.5
@@ -37,6 +41,10 @@ knitr::kable(
 ```
 
 ## 15-target panel
+
+```{r}
+param_kable(mini_ecoi)
+```
 
 ```{r}
 #| fig-cap: "MOIRE effective COI against the simulated effective COI. The line is equality."
