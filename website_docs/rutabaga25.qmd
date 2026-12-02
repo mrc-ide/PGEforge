@@ -23,4 +23,4 @@ Our aim was to do the initial benchmarking of tools for *Plasmodium* genomic ana
 
 ## Outputs
 
-Participants produced a first set of tool evaluations on the simulated datasets and presented those results to the group. Those evaluations are on the [benchmarking page](https://mrc-ide.github.io/PGEforge/website_docs/benchmarking.html).
+Participants produced a first set of tool evaluations on the simulated datasets and presented those results to the group. Those evaluations are on the [benchmarking page](benchmarking.qmd).
