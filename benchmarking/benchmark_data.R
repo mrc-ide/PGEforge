@@ -387,7 +387,12 @@ pgecore_command <- function(spec, fields) {
   lines <- c(paste0("exec/", spec$exec), spec$inputs)
   for (flag in spec$flags) {
     if (is.null(fields[[flag]])) next
-    lines <- c(lines, paste0("--", flag, " ", format_param_value(fields[[flag]])))
+    value <- if (flag == "loci_groups") {
+      "loci_groups.tsv"
+    } else {
+      format_param_value(fields[[flag]])
+    }
+    lines <- c(lines, paste0("--", flag, " ", value))
   }
   command <- paste(lines, collapse = " \\\n  ")
   if (!is.null(spec$follow)) {
@@ -409,9 +414,17 @@ chosen_param_table <- function(metrics, panel, analysis) {
     if (is.null(fields)) {
       stop("Parameter set ", paramset, " was not found for ", tool, " on the ", panel, " panel.")
     }
-    shown <- vapply(names(fields), function(name) {
-      paste0(name, " = ", format_param_value(fields[[name]]))
-    }, character(1))
+    # threads does not change the fitted model. loci_groups is an input file.
+    # Recorded values with no flag, such as dedup_haplotypes, are omitted too.
+    shown_names <- setdiff(names(fields), c("threads", "loci_groups"))
+    shown_names <- intersect(shown_names, spec$flags)
+    shown <- if (length(shown_names)) {
+      vapply(shown_names, function(name) {
+        paste0(name, " = ", format_param_value(fields[[name]]))
+      }, character(1))
+    } else {
+      "\u2014"
+    }
     data.frame(
       Tool = tool,
       `Parameter set` = paramset,
@@ -435,7 +448,8 @@ param_kable <- function(results) {
   caption <- paste(
     "Parameter set chosen for each tool, and the PGEcore command that runs it.",
     "Input and output file names are examples.",
-    "A recorded value with no matching flag is listed with the parameters and left off the command."
+    "The parameters are the settings that we found to impact accuracy.",
+    "There may be additional parameters for each tool that were left as the default from the tool."
   )
   cells <- lapply(names(table), function(name) {
     value <- html_escape(as.character(table[[name]]))
