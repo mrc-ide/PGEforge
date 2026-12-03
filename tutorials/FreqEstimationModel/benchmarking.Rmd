@@ -8,9 +8,9 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ```
 
-This page compares FreqEstimationModel run with three different COI parameter settings, where COI is the average complexity of infection. The comparison is for this tool on its own. How the setting chosen here compares with other tools is in the [multi-locus variant frequency benchmarking](../../benchmarking/benchmarking_freq_tools_multi_locus_variant.html).
+This page compares FreqEstimationModel run with three different mean complexity of infection (COI) parameter settings. The comparison is for this tool on its own. How the setting chosen here compares with other tools is in the [multi-locus variant frequency benchmarking](../../benchmarking/benchmarking_freq_tools_multi_locus_variant.html).
 
-Average complexity of infection (`COI`) is set to 1, 3, or 5. `moi_max` is 8, `no_traces_preburnin` is 2500, and `thinning_interval` is 4 in every run.
+Average COI is set to 1, 3, or 5. `moi_max` is 8, `no_traces_preburnin` is 2500, and `thinning_interval` is 4 in every run.
 
 ## Data
 Here we look at the simulated MAD4HATTER data, and compare FreqEstimationModel estimates with the simulated true frequencies.
@@ -57,9 +57,8 @@ paramsets %>%
 
 ## Pair estimates with the simulated frequencies
 
-FreqEstimationModel also reports haplotypes that cover only part of a locus group. Those partial haplotypes are not scored. 
 
-Alleles present in the simulation but missing from a parameter set are given frequency 0. Alleles reported by the model but absent from the simulation are given expected frequency 0.
+Alleles present in the simulation but missing from a parameter set are given frequency 0. Alleles reported by the model but absent from the simulation are given expected frequency 0. FreqEstimationModel also reports haplotypes that cover only part of a locus group. Those partial haplotypes are excluded from these analyses. 
 
 ```{r}
 n_aa_positions <- function(variant) {

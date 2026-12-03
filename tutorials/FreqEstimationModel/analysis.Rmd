@@ -8,7 +8,7 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ```
 
-FreqEstimationModel estimates population-level haplotype frequencies from prevalence data. Each haplotype is a short sequence of biallelic alleles, at most seven loci. The model is fit with a Markov chain Monte Carlo sampler, and it also returns a multiplicity of infection (MOI) for each sample.
+FreqEstimationModel estimates population-level haplotype frequencies from prevalence data. Each haplotype is a short sequence of biallelic alleles. The model is fit with a Markov chain Monte Carlo sampler, and it also returns a multiplicity of infection (MOI) for each sample.
 
 ## The data
 
