@@ -5,10 +5,10 @@ output: html_document
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 ```
 
-This page compares FreqEstimationModel run with three different mean complexity of infection (COI) parameter settings. The comparison is for this tool on its own. How the setting chosen here compares with other tools is in the [multi-locus variant frequency benchmarking](../../benchmarking/benchmarking_freq_tools_multi_locus_variant.html).
+This page compares FreqEstimationModel run with three different mean complexity of infection (COI) parameter settings. The comparison is for this tool on its own. How the setting chosen here compares with other tools is in the [multi-locus variant frequency benchmarking](../../benchmarking/freq_multi_locus_variant.html).
 
 Average COI is set to 1, 3, or 5. `moi_max` is 8, `no_traces_preburnin` is 2500, and `thinning_interval` is 4 in every run.
 
@@ -135,7 +135,7 @@ paired <- estimates %>%
 
 ## Concordance and absolute error
 
-Lin's concordance correlation coefficient is computed on every allele in each parameter set. Mean absolute error is the mean of the absolute difference between the estimate and the simulated frequency.
+Across the populations kept here, COI = 3 has the highest concordance (0.993), COI = 1 is close (0.991), and COI = 5 is lower (0.976). That ranking does not hold in every population. When the simulated mean COI is 1.26, COI = 1 agrees best (0.999, against 0.987 for COI = 3 and 0.966 for COI = 5). When the simulated mean is 3.41 or 5.47, COI = 3 agrees best.
 
 ```{r}
 ccc_one <- function(expected_freq, freq) {
@@ -161,7 +161,11 @@ concordance <- paired %>%
 concordance %>%
   mutate(across(starts_with("freq_ccc"), ~ round(.x, 3))) %>%
   kable()
+```
 
+```{r}
+#| label: ccc-plot
+#| fig-cap: "Lin's concordance between the estimated and simulated allele frequencies, with a 95% confidence interval. Each bar is one mean-COI parameter, pooled across the populations kept for this comparison."
 ggplot(concordance, aes(x = paramset_label, y = freq_ccc, fill = paramset_label)) +
   geom_col(width = 0.7) +
   geom_errorbar(aes(ymin = freq_ccc_lower, ymax = freq_ccc_upper), width = 0.2) +
@@ -171,7 +175,10 @@ ggplot(concordance, aes(x = paramset_label, y = freq_ccc, fill = paramset_label)
   theme(legend.position = "none")
 ```
 
+Mean absolute error follows the same split. At a simulated mean of 1.26 it is 0.005 for COI = 1, 0.016 for COI = 3, and 0.025 for COI = 5. At 3.41 it is 0.007, 0.005, and 0.011. At 5.47 it is 0.009, 0.004, and 0.008. Setting the parameter to 5 is the least accurate choice at every simulated mean tested here, including 5.47.
+
 ```{r}
+#| fig-cap: "Mean absolute difference between the estimated and simulated allele frequency, split by the simulated mean COI."
 mae <- paired %>%
   group_by(paramset_label, coi_cat) %>%
   summarise(freq_mae = mean(abs(freq - expected_freq)), .groups = "drop")
@@ -186,9 +193,11 @@ ggplot(mae, aes(x = paramset_label, y = freq_mae, fill = paramset_label)) +
 ```
 
 ## Variant detection
-A simulated allele is detected when its estimate is above 0. Recall is the share of simulated alleles that are detected. Precision is the share of non-zero estimates that correspond to a simulated allele.
+
+The mean-COI parameter does not change which alleles are called present. Recall is 0.998 for every setting. Precision is also the same across settings. It is lower in populations whose simulated mean COI is 1.26 (0.72) than in those whose mean is 3.41 (0.81) or 5.47 (0.82).
 
 ```{r}
+#| fig-cap: "Recall is the share of simulated alleles with an estimate above zero. Precision is the share of non-zero estimates that match a simulated allele. Each bar is one locus group."
 detection <- paired %>%
   mutate(
     detected = freq > 0,
@@ -219,9 +228,9 @@ ggplot(detection_summary, aes(x = group_id, y = value, fill = paramset_label)) +
 
 ## Frequencies below 1%
 
-A call is left out when both the estimate and the simulated frequency are below 0.01. When the estimate is below 0.01 and the simulated frequency is above 0.01, the estimate is set to 0, so the call is a false negative. Precision, recall, and mean absolute error are calculated on what remains.
+A frequency below 1% is left out when both the estimate and the simulated frequency are below 1%, and an estimate below 1% is counted as a miss when the allele was simulated above 1%. Alleles simulated below 1% are 4,397 of 8,090 simulated alleles (54%) and 3.1% of the simulated frequency. Counting an estimate below 1% as a miss when the allele was simulated above 1% removes 3,861 of those rare alleles for COI = 1, 4,193 for COI = 3, and 4,323 for COI = 5. Recall falls from 0.998 to 0.955, 0.912, and 0.850. Of those misses, 96%, 94%, and 89% were simulated between 1% and 2%, and they are 0.5%, 1.0%, and 1.7% of the frequency of alleles simulated above 1%.
 
-Alleles simulated below 1% are 4,397 of 8,090 simulated alleles (54%) and 3.1% of the simulated frequency. This filter removes 3,861 of them for COI = 1, 4,193 for COI = 3, and 4,323 for COI = 5. Recall falls from 0.998 to 0.955, 0.912, and 0.850 because an estimate below 1% is counted as a miss when the allele was simulated above 1%. Of those misses, 96%, 94%, and 89% were simulated between 1% and 2%, and they make up 0.5%, 1.0%, and 1.7% of the frequency of alleles simulated above 1%.
+After that rule, precision is 1 for every setting, and mean absolute error is 0.015 for COI = 1 and for COI = 3, and 0.030 for COI = 5. The split by simulated mean COI remains. COI = 1 is still more accurate when the mean is 1.26 (error 0.009, against 0.035 and 0.059). COI = 3 is still more accurate when the mean is 3.41 (0.013, against 0.014 and 0.028) or 5.47 (0.009, against 0.019 and 0.021).
 
 ```{r}
 filtered <- paired %>%
@@ -252,6 +261,7 @@ filtered_summary %>%
 ```
 
 ```{r}
+#| fig-cap: "Mean absolute error after a frequency below 1% is left out when both the estimate and the simulated frequency are below 1%. An estimate below 1% of an allele simulated above 1% is set to 0."
 filtered_mae <- filtered %>%
   group_by(paramset_label, coi_cat) %>%
   summarise(freq_mae = mean(abs(freq - expected_freq)), .groups = "drop")
@@ -266,6 +276,7 @@ ggplot(filtered_mae, aes(x = paramset_label, y = freq_mae, fill = paramset_label
 ```
 
 ```{r}
+#| fig-cap: "Recall and precision by locus group after the same 1% rule. An estimate below 1% of an allele simulated above 1% counts as a miss."
 filtered_by_group <- filtered_detection %>%
   group_by(paramset_label, group_id) %>%
   summarise(
@@ -286,7 +297,7 @@ ggplot(filtered_by_group, aes(x = group_id, y = value, fill = paramset_label)) +
 
 ## Convergence
 
-Here we assess convergence of the model for the different parameter settings. An indicator is counted when its posterior standard deviation is above 0. It is converged when that standard deviation is above 0 and its R-hat is at or below the threshold (1.1 or 1.01). A chain that sits on one value is left out of the percentage. The box is the percentage within one population, and the populations are the same ones kept for the frequency comparison.
+COI = 1 is the setting that most often fails to converge. The median share of haplotype indicators with R-hat at or below 1.1 is 68.8% for COI = 1, 80% for COI = 3, and 82.9% for COI = 5. At an R-hat threshold of 1.01 those medians are 12.5%, 21.4%, and 21.4%. COI = 5 converges about as often as COI = 3, and its frequencies still agree less well with the simulation.
 
 ```{r}
 diag_path <- file.path(root, "full", "FEM", "convergence_diag.tsv.gz")
@@ -340,6 +351,7 @@ fem_converged %>%
 ```
 
 ```{r, fig.width=10, fig.height=5}
+#| fig-cap: "Share of haplotype indicators, within one population and locus group, whose posterior standard deviation is above 0 and whose R-hat is at or below 1.1. An indicator that does not vary is left out."
 ggplot(fem_converged, aes(x = group_id, y = pct_converged_1_1, fill = paramset_label)) +
   geom_boxplot(width = 0.7, outlier.alpha = 0.4) +
   facet_wrap(~ paramset_label, ncol = 3) +
@@ -354,6 +366,7 @@ ggplot(fem_converged, aes(x = group_id, y = pct_converged_1_1, fill = paramset_l
 ```
 
 ```{r, fig.width=10, fig.height=5}
+#| fig-cap: "The same share of haplotype indicators with the R-hat threshold set to 1.01."
 ggplot(fem_converged, aes(x = group_id, y = pct_converged_1_01, fill = paramset_label)) +
   geom_boxplot(width = 0.7, outlier.alpha = 0.4) +
   facet_wrap(~ paramset_label, ncol = 3) +
@@ -369,4 +382,4 @@ ggplot(fem_converged, aes(x = group_id, y = pct_converged_1_01, fill = paramset_
 
 ## Summary
 
-Use the COI = 3 setting. It has the highest concordance with the simulated frequencies (0.993). After calls below 1% on both the estimate and the simulation are left out, and an estimate below 1% of an allele simulated above 1% is counted as a miss, mean absolute error is 0.015 for COI = 3 and for COI = 1, and 0.030 for COI = 5. Precision is 1 for every setting. Alleles simulated below 1% are 54% of simulated alleles and 3.1% of the frequency, and the filter removes 3,861, 4,193, and 4,323 of those 4,397 alleles. Recall falls from 0.998 to 0.955, 0.912, and 0.850. Of the alleles counted as misses because the estimate is below 1%, 96%, 94%, and 89% were simulated between 1% and 2%, and those alleles are 0.5%, 1.0%, and 1.7% of the frequency of alleles simulated above 1%. The median share of haplotype indicators with R-hat at or below 1.1 is 80% for COI = 3, 83% for COI = 5, and 69% for COI = 1. COI = 5 is the setting to leave aside, because its frequencies agree less well with the simulation. These results are for FreqEstimationModel on its own. To see how the COI = 3 setting compares with other tools, see the [multi-locus variant frequency benchmarking](../../benchmarking/benchmarking_freq_tools_multi_locus_variant.html).
+Estimate the mean COI of the population using another tool (see [benchmarking mean COI](../../benchmarking/coi_mean.html)). Use that estimate as the mean COI parameter when it is 3 or lower. When the estimated mean is above 3, use 3. In these simulations the parameter closest to the true mean is the most accurate at means of 1.26 and 3.41, and COI = 3 is more accurate than COI = 5 even when the true mean is 5.47. COI = 5 is the setting to leave aside. A single COI = 3 setting looks best only when the populations are pooled, because most of the alleles come from populations whose mean COI is above 1.26. These results are for FreqEstimationModel on its own. To see how a COI = 3 setting compares with other tools, see the [multi-locus variant frequency benchmarking](../../benchmarking/freq_multi_locus_variant.html).
