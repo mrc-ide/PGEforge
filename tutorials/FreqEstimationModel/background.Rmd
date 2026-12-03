@@ -1,8 +1,8 @@
 ---
 title: "FreqEstimationModel"
 output: html_document
-author: "Shazia Ruybal-Pesántez"
-date: "2025-07-11"
+author: "Kathryn Murie"
+date: "2026-11-17"
 ---
 
 ```{r setup, include=FALSE}
@@ -29,9 +29,9 @@ df_summary |>
 
 The `FreqEstimationModel` R package estimates population-level frequencies of genetic markers of antimalarial resistance where
 
-- genetic markers of antimalarial resistance are either alleles at single biallelic SNPs or sequences of alleles (haplotypes) over a small number of biallelic SNPs (at most seven) in the malaria parasite genome;
-- population-level parasite frequencies (vs within-infection parasite frequencies) are estimated by jointly modelling parasite genetic data on many infections, including those that contain genetically distinct parasites (i.e., those that are polyclonal);
-- parasite genetic data are prevalence data (i.e., they describe the presence of alleles). A non-default version of the model does exploit information on read-depths (see note on chapter 6 below), but it has not been peer-reviewed.
+- genetic markers of antimalarial resistance are either alleles at single biallelic markers or sequences of alleles (haplotypes) over a small number of biallelic markers;
+- population-level parasite frequencies are estimated by jointly modelling parasite genetic data on many infections, including those that contain genetically distinct parasites (i.e., those that are polyclonal);
+- genetic inputs are presence/absence of alleles. A non-default version of the model does exploit information on read-depths (see note on chapter 6 below), but it has not been peer-reviewed.
 
 ## Existing resources
 

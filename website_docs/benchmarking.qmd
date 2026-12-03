@@ -3,7 +3,7 @@ title: "Systematic benchmarking of tools"
 format: html
 ---
 
-These pages describe benchmarking of analysis tools using simulated MAD^4^HatTeR datasets. How those datasets were made is described in [Simulated datasets](data_simulated.qmd).
+These pages describe benchmarking of analysis tools using simulated MAD^4^HatTeR datasets. How those datasets were made is described in [Simulated datasets](data_simulated.qmd). Unrealistic populations are left out of these comparisons: every population with no cotransmission, mean COI 1.26 with high cotransmission, and mean COI 5.47 with low cotransmission.
 
 Tools were run on all simulated datasets and with a variety of parameterizations, to evaluate performance under both different epidemiological conditions (simulated populations) and different tool execution modes. Comparisons of tool performance with different parameter sets are explored on the individual benchmarking pages for each tool (currently, the individual tool benchmarking pages are under construction, but will be added to the section for each tool once complete). Comparisons between tools are made using the best parameter set for each tool, defined as the parameter set that yielded the highest Lin's concordance correlation coefficient (CCC) between tool estimates and simulated truth.
 
