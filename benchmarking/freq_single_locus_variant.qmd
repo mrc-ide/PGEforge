@@ -21,6 +21,10 @@ variant_freq <- single_variant_results()
 ```
 
 ```{r}
+param_kable(variant_freq)
+```
+
+```{r}
 #| fig-cap: "Estimated frequency versus simulated frequency. The line is equality."
 #| fig-width: 8
 #| fig-height: 8
