@@ -508,35 +508,60 @@
     "href": "tutorials/isoRelate/isoRelate_background.html#summary-sheet",
     "title": "isoRelate",
     "section": "Summary sheet",
-    "text": "Summary sheet\n\n\n\n\n\nMain use-cases\nIdentity-by-decent (IBD), IBD multiple infections, IBD networks and significance plots\n\n\nAuthors\nLyndan Henden\n\n\nLatest version\nv0.1.0\n\n\nLicense\nYEAR:2018 COPYRIGHT HOLDER: Lyndal Henden\n\n\nWebsite\nhttps://github.com/bahlolab/isoRelate/\n\n\nCode repository\nhttps://github.com/bahlolab/isoRelate/\n\n\nPublication\nhttps://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1007279\n\n\nTutorial authors\nKirsty McCann\n\n\nTutorial date\n12-Dec-23"
+    "text": "Summary sheet\n\n\n\n\n\nMain use-cases\nIdentity-by-decent (IBD), IBD multiple infections, IBD networks and significance plots\n\n\nAuthors\nLyndan Henden\n\n\nLatest version\nv0.1.0\n\n\nLicense\nYEAR:2018 COPYRIGHT HOLDER: Lyndal Henden\n\n\nWebsite\nhttps://github.com/bahlolab/isoRelate/\n\n\nCode repository\nhttps://github.com/bahlolab/isoRelate/\n\n\nPublication\nhttps://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1007279\n\n\nTutorial authors\nKirsty McCann\n\n\nTutorial date\n12-Dec-23",
+    "crumbs": [
+      "Tool resources",
+      "isoRelate",
+      "Summary"
+    ]
   },
   {
     "objectID": "tutorials/isoRelate/isoRelate_background.html#purpose",
     "href": "tutorials/isoRelate/isoRelate_background.html#purpose",
     "title": "isoRelate",
     "section": "Purpose",
-    "text": "Purpose\nThe isoRelate R package has been developed with the intention to perform pairwise identity by decent analysis on haploid recombining organisms in the presence of multiclonal infections using SNP genotype data, but can also be applicable to whole genome sequencing data.\nisoRelate uses a novel statistic that has been developed by inferred IBD status at genomic locations. This statistic is used to identify loci under positive selection and illustrate visually appealling relatedness networks as a means of exploring shared haplotypes within populations.\nAppropriate uses for isoRelate 1. Estimate proportion of genome shared IBD between isolate pairs, 2. Detect genomic regions that are identicial by decent between isolate pairs, 3. IBD within multiple infections, 4. Identify loci under positive selection, 5. Develops networks and is visually appealing.\nisoRelate performs pairwise relatedness mapping on haploid isolates using a first order continuous time hidden Markov model (HMM). Those isolates with multiple infections where the infected individual is carrying multiple genetically distinct strains of the species may have multiplicity of infection (MOI) greater than 1, and isoRelate can analyze them using a diploid model, rather than a haploid model.\nThe IBD segments are calculated using the Viterbi algorithm, which finds the single most likely sequence of IBD states that could have generated the observed genotypic data. An alternative method to this is to calculate the posterior probability of IBD sharing, which calculates the probability of sharing 0, 1 or 2 alleles IBD at each SNP, given the genotypic data. Thus, in addition to the Viterbi algorithm, we provide a function to generate the average posterior probability of IBD sharing for each isolate pair, which is calculated as;\n\\[avePostPr = \\frac{PostPr(IBD = 1)}{2} + PostPr(IBD = 2).\\]"
+    "text": "Purpose\nThe isoRelate R package has been developed with the intention to perform pairwise identity by decent analysis on haploid recombining organisms in the presence of multiclonal infections using SNP genotype data, but can also be applicable to whole genome sequencing data.\nisoRelate uses a novel statistic that has been developed by inferred IBD status at genomic locations. This statistic is used to identify loci under positive selection and illustrate visually appealling relatedness networks as a means of exploring shared haplotypes within populations.\nAppropriate uses for isoRelate 1. Estimate proportion of genome shared IBD between isolate pairs, 2. Detect genomic regions that are identicial by decent between isolate pairs, 3. IBD within multiple infections, 4. Identify loci under positive selection, 5. Develops networks and is visually appealing.\nisoRelate performs pairwise relatedness mapping on haploid isolates using a first order continuous time hidden Markov model (HMM). Those isolates with multiple infections where the infected individual is carrying multiple genetically distinct strains of the species may have multiplicity of infection (MOI) greater than 1, and isoRelate can analyze them using a diploid model, rather than a haploid model.\nThe IBD segments are calculated using the Viterbi algorithm, which finds the single most likely sequence of IBD states that could have generated the observed genotypic data. An alternative method to this is to calculate the posterior probability of IBD sharing, which calculates the probability of sharing 0, 1 or 2 alleles IBD at each SNP, given the genotypic data. Thus, in addition to the Viterbi algorithm, we provide a function to generate the average posterior probability of IBD sharing for each isolate pair, which is calculated as;\n\\[avePostPr = \\frac{PostPr(IBD = 1)}{2} + PostPr(IBD = 2).\\]",
+    "crumbs": [
+      "Tool resources",
+      "isoRelate",
+      "Summary"
+    ]
   },
   {
     "objectID": "tutorials/isoRelate/isoRelate_background.html#data-formats",
     "href": "tutorials/isoRelate/isoRelate_background.html#data-formats",
     "title": "isoRelate",
     "section": "Data formats",
-    "text": "Data formats\nTo use this tool, isoRelate requires PED and MAP formats that contains unphased genotype data for SNPs. Previously, generated of ped and map files has not been adequately documented. This tutorial attempts to add additional steps to process vcf data into pedmap format for use in isoRelate.\nPlease note: indels will cause problems when running isoRelate!\nThe typical pedmap format is as follows: 1. Family ID 2. Isolate ID 3. Paternal ID 4. Maternal ID 5. Multiplicity of infection (MOI) (1 = single infection or haploid, 2 = multiple infections or diploid) 6. Phenotype (1=unaffected, 2=affected, 0=unknown)\nThe IDs are alphanumeric: the combination of family and isolate ID should uniquely identify a sample. Columns 7 onwards (white-space delimited) are the isolate genotypes for biallelic SNPs where the A and B alleles are coded as 1 and 2 respectively and missing genotypes are coded as 0. All SNPs must have two alleles specified and each allele should be in a separate column. For single infections, genotypes should be specified as homozygous. Either Both alleles should be missing (i.e. 0) or neither. Column labels are not required.\nImportantly the paternal ID, maternal ID and phenotype columns are not used by isoRelate, however are required for completeness of the pedigree. For this tutorial, these columns have not been included.\nExamples of informative family IDs are the sample collection site or country, however family IDs can be the same as the isolate IDs.\nThe MAP file contains exactly 4 columns of information: 1. Chromosome 2. SNP identifier 3. Genetic map distance (centi-Morgans or Morgans) 4. Base-pair position\nwhere each row describes a single marker. Genetic map distances and base-pair positions are expected to be positive values. The MAP file must be ordered by increasing chromosome genetic map distance. SNP identifiers can contain any characters except spaces or tabs; also, you should avoid * symbols in names. The MAP file must contain as many markers as are in the PED file. Column labels are not required."
+    "text": "Data formats\nTo use this tool, isoRelate requires PED and MAP files that contain unphased genotype data for SNPs. Those files can be prepared from a VCF with PLINK. A worked example that starts from PED and MAP files is in Lyndal Henden’s vignette, linked under Existing resources.\nPlease note: indels will cause problems when running isoRelate!\nThe typical pedmap format is as follows: 1. Family ID 2. Isolate ID 3. Paternal ID 4. Maternal ID 5. Multiplicity of infection (MOI) (1 = single infection or haploid, 2 = multiple infections or diploid) 6. Phenotype (1=unaffected, 2=affected, 0=unknown)\nThe IDs are alphanumeric: the combination of family and isolate ID should uniquely identify a sample. Columns 7 onwards (white-space delimited) are the isolate genotypes for biallelic SNPs where the A and B alleles are coded as 1 and 2 respectively and missing genotypes are coded as 0. All SNPs must have two alleles specified and each allele should be in a separate column. For single infections, genotypes should be specified as homozygous. Either Both alleles should be missing (i.e. 0) or neither. Column labels are not required.\nThe paternal ID, maternal ID and phenotype columns are not used by isoRelate, but they are required for a complete pedigree file.\nExamples of informative family IDs are the sample collection site or country, however family IDs can be the same as the isolate IDs.\nThe MAP file contains exactly 4 columns of information: 1. Chromosome 2. SNP identifier 3. Genetic map distance (centi-Morgans or Morgans) 4. Base-pair position\nwhere each row describes a single marker. Genetic map distances and base-pair positions are expected to be positive values. The MAP file must be ordered by increasing chromosome genetic map distance. SNP identifiers can contain any characters except spaces or tabs; also, you should avoid * symbols in names. The MAP file must contain as many markers as are in the PED file. Column labels are not required.",
+    "crumbs": [
+      "Tool resources",
+      "isoRelate",
+      "Summary"
+    ]
   },
   {
     "objectID": "tutorials/isoRelate/isoRelate_background.html#existing-resources",
     "href": "tutorials/isoRelate/isoRelate_background.html#existing-resources",
     "title": "isoRelate",
     "section": "Existing resources",
-    "text": "Existing resources\n\nisoRelate vignettes - https://github.com/bahlolab/isoRelate/blob/master/vignettes/introduction.Rmd\nIdentity-by-descent analyses for measuring population dynamics and selection in recombining pathogens - https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1007279"
+    "text": "Existing resources\n\nisoRelate vignettes - https://github.com/bahlolab/isoRelate/blob/master/vignettes/introduction.Rmd\nIdentity-by-descent analyses for measuring population dynamics and selection in recombining pathogens - https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1007279",
+    "crumbs": [
+      "Tool resources",
+      "isoRelate",
+      "Summary"
+    ]
   },
   {
     "objectID": "tutorials/isoRelate/isoRelate_background.html#citation",
     "href": "tutorials/isoRelate/isoRelate_background.html#citation",
     "title": "isoRelate",
     "section": "Citation",
-    "text": "Citation\nBibTeX style citation. For an R package, you can get this using citation(package = \"isoRelate\"):\n@Manual{,\n    title = {Identity-by-descent analyses for measuring population dynamics and selection in recombining pathogens},\n    author = {Lyndan Henden, Stuart Lee, Alyssa Barry, Melanie Bahlo},\n    note = {R package version 1.0.2},\n  }"
+    "text": "Citation\nBibTeX style citation. For an R package, you can get this using citation(package = \"isoRelate\"):\n@Manual{,\n    title = {Identity-by-descent analyses for measuring population dynamics and selection in recombining pathogens},\n    author = {Lyndan Henden, Stuart Lee, Alyssa Barry, Melanie Bahlo},\n    note = {R package version 1.0.2},\n  }",
+    "crumbs": [
+      "Tool resources",
+      "isoRelate",
+      "Summary"
+    ]
   },
   {
     "objectID": "tutorials/hmmibdr/hmmibdr_background.html#summary-sheet",
@@ -865,7 +890,7 @@
     "href": "tutorials/SNP-slice/background.html#summary-sheet",
     "title": "SNP-slice",
     "section": "Summary sheet",
-    "text": "Summary sheet\n\n\n\n\n\nMain use-cases\nMOI estimation, reconstruction of SNP haplotypes\n\n\nAuthors\nNianqiao Ju, Jiawei Liu, Qixin He\n\n\nLatest version\n2024-04-30\n\n\nLicense\nGPL-3.0\n\n\nWebsite\nhttps://www.google.com\n\n\nCode repository\nhttps://github.com/nianqiaoju/snp-slice\n\n\nPublication\nhttps://academic.oup.com/bioinformatics/article/40/6/btae344/7695237#467922339\n\n\nTutorial authors\nTODO\n\n\nTutorial date\nTODO",
+    "text": "Summary sheet\n\n\n\n\n\nMain use-cases\nMOI estimation, reconstruction of SNP haplotypes\n\n\nAuthors\nNianqiao Ju, Jiawei Liu, Qixin He\n\n\nLatest version\n1.0.0\n\n\nLicense\nGPL-3.0\n\n\nWebsite\nhttps://github.com/plasmogenepi/snp.slicer\n\n\nCode repository\nhttps://github.com/nianqiaoju/snp-slice\n\n\nR package\nhttps://github.com/plasmogenepi/snp.slicer\n\n\nPublication\nhttps://doi.org/10.1093/bioinformatics/btae344\n\n\nTutorial authors\nMaxwell Murphy, Kathryn Murie\n\n\nTutorial date\n2026-11-16",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -877,7 +902,7 @@
     "href": "tutorials/SNP-slice/background.html#purpose",
     "title": "SNP-slice",
     "section": "Purpose",
-    "text": "Purpose\nThe SNP-slice algorithm enables reconstruction of SNP haplotypes from bi-allelic data, allowing for inference of haplotype/strain frequencies.",
+    "text": "Purpose\nThe SNP-Slice algorithm reconstructs haplotypes, from which the complexity of infection and the frequency of those haplotypes can be estimated. It was developed by Nianqiao Ju, Jiawei Liu, and Qixin He. It accepts presence/absence data or read counts.\nThe original implementation is a collection of scripts in the SNP-slice repository, not an R package. Installing and running those scripts is difficult to repeat. snp.slicer, an R package developed by PlasmoGenEpi, packages that algorithm for R, with one input table and functions for complexity of infection and multi-locus allele frequencies. The original method is extended in this package to include a multinomial model, so targets are not limited to biallelic SNPs. The worked example uses snp.slicer. The method to cite is still Ju et al. 2024.",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -889,7 +914,7 @@
     "href": "tutorials/SNP-slice/background.html#existing-resources",
     "title": "SNP-slice",
     "section": "Existing resources",
-    "text": "Existing resources\nThe SNP-slice GitHub repository includes scripts for implementing the SNP-slice algorithm, as well as scripts for analyzing output and generating figures.",
+    "text": "Existing resources\n\nOriginal scripts: nianqiaoju/snp-slice\nR package used in this tutorial: plasmogenepi/snp.slicer",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -901,7 +926,7 @@
     "href": "tutorials/SNP-slice/background.html#citation",
     "title": "SNP-slice",
     "section": "Citation",
-    "text": "Citation\nThe publication associated with the SNP-slice algorithm and analysis scripts can be found here (Ju et al 2024 Bioinformatics).",
+    "text": "Citation\nJu N, Liu J, He Q. SNP-slice resolves mixed infections: simultaneously unveiling strain haplotypes and linking them to hosts. Bioinformatics. 2024;40(6):btae344. doi:10.1093/bioinformatics/btae344.",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -1477,7 +1502,7 @@
     "href": "website_docs/tool_landscaping.html",
     "title": "Tool landscaping",
     "section": "",
-    "text": "In line with the scope of PGEforge, we focus our efforts on landscaping available tools that are commonly applied to Plasmodium genetic data and that focus on downstream analysis. Tools were initially considered within this scope if they:\n\nFocus on downstream analysis tools. This includes tools whose primary goal is to extract signal from pre-processed data, but does not include tools that are primarily used within upstream bioinformatic steps, such as variant callers and quality filters.\nFocus on Plasmodium genetics, including both P. falciparum and P. vivax.\n\nIn our initial landscaping, we did not consider applications to mosquito genetics or many broader population genetics tools, despite some tools and techniques being applicable for these purposes. However, we encourage contributions to this and anything else within the scope of PGEforge (i.e. Plasmodium genomic epidemiology tools), please see our contributor guidelines and some of our planned areas of future work.",
+    "text": "In line with the scope of PGEforge, we focus our efforts on landscaping available tools that are commonly applied to Plasmodium genetic data and that focus on downstream analysis. Tools were initially considered within this scope if they:\n\nFocus on downstream analysis tools. This includes tools whose primary goal is to extract signal from pre-processed data, but does not include tools that are primarily used within upstream bioinformatic steps, such as variant callers and quality filters.\nFocus on Plasmodium genetics, including both P. falciparum and P. vivax.\n\nIn our initial landscaping, we did not consider applications to mosquito genetics or many broader population genetics tools, despite some tools and techniques being applicable for these purposes. However, we encourage contributions to this and anything else within the scope of PGEforge (i.e. Plasmodium genomic epidemiology tools), please see our contributor guidelines.",
     "crumbs": [
       "Tool landscaping"
     ]
@@ -1487,7 +1512,7 @@
     "href": "website_docs/tool_landscaping.html#overview",
     "title": "Tool landscaping",
     "section": "",
-    "text": "In line with the scope of PGEforge, we focus our efforts on landscaping available tools that are commonly applied to Plasmodium genetic data and that focus on downstream analysis. Tools were initially considered within this scope if they:\n\nFocus on downstream analysis tools. This includes tools whose primary goal is to extract signal from pre-processed data, but does not include tools that are primarily used within upstream bioinformatic steps, such as variant callers and quality filters.\nFocus on Plasmodium genetics, including both P. falciparum and P. vivax.\n\nIn our initial landscaping, we did not consider applications to mosquito genetics or many broader population genetics tools, despite some tools and techniques being applicable for these purposes. However, we encourage contributions to this and anything else within the scope of PGEforge (i.e. Plasmodium genomic epidemiology tools), please see our contributor guidelines and some of our planned areas of future work.",
+    "text": "In line with the scope of PGEforge, we focus our efforts on landscaping available tools that are commonly applied to Plasmodium genetic data and that focus on downstream analysis. Tools were initially considered within this scope if they:\n\nFocus on downstream analysis tools. This includes tools whose primary goal is to extract signal from pre-processed data, but does not include tools that are primarily used within upstream bioinformatic steps, such as variant callers and quality filters.\nFocus on Plasmodium genetics, including both P. falciparum and P. vivax.\n\nIn our initial landscaping, we did not consider applications to mosquito genetics or many broader population genetics tools, despite some tools and techniques being applicable for these purposes. However, we encourage contributions to this and anything else within the scope of PGEforge (i.e. Plasmodium genomic epidemiology tools), please see our contributor guidelines.",
     "crumbs": [
       "Tool landscaping"
     ]
@@ -1503,139 +1528,84 @@
     ]
   },
   {
-    "objectID": "website_docs/radish23.html",
-    "href": "website_docs/radish23.html",
-    "title": "RADISH23",
+    "objectID": "website_docs/rutabaga25.html",
+    "href": "website_docs/rutabaga25.html",
+    "title": "Rutabaga25",
     "section": "",
-    "text": "The Reproducibility, Accessibility, Documentation and Inter-operability Standards Hackathon (RADISH23), organised by Bob Verity, Shazia Ruybal-Pesántez, Bryan Greenhouse and Amy Wesolowski took place at Johns Hopkins Bloomberg School of Public Health in Baltimore, USA from 11-14th December 2023, with 16 participants from 11 institutions.\n\n\n\n\n\nA cute radish\n\n\n For more details on RADISH23 attendees and contributors to PGEforge, see the Contributors page",
+    "text": "The Rigorous, Unbiased Tool Assessment and Benchmarking to Accelerate Genomic Analysis Hackathon (Rutabaga25), organised by Alfred Hubbard, Kathryn Murie, Amy Wesolowski and Bryan Greenhouse took place at Johns Hopkins Bloomberg School of Public Health in Baltimore, USA from 11-15th August 2025, with 12 participants from 8 institutions.\n\n\n\n\n\nA rutabaga\n\n\n For more details on Rutabaga25 attendees and contributors to PGEforge, see the Contributors page",
     "crumbs": [
       "How to contribute",
       "Events and meetings",
-      "RADISH23 Hackathon"
+      "Rutabaga25 Hackathon"
     ]
   },
   {
-    "objectID": "website_docs/radish23.html#background",
-    "href": "website_docs/radish23.html#background",
-    "title": "RADISH23",
+    "objectID": "website_docs/rutabaga25.html#background",
+    "href": "website_docs/rutabaga25.html#background",
+    "title": "Rutabaga25",
     "section": "",
-    "text": "The Reproducibility, Accessibility, Documentation and Inter-operability Standards Hackathon (RADISH23), organised by Bob Verity, Shazia Ruybal-Pesántez, Bryan Greenhouse and Amy Wesolowski took place at Johns Hopkins Bloomberg School of Public Health in Baltimore, USA from 11-14th December 2023, with 16 participants from 11 institutions.\n\n\n\n\n\nA cute radish\n\n\n For more details on RADISH23 attendees and contributors to PGEforge, see the Contributors page",
+    "text": "The Rigorous, Unbiased Tool Assessment and Benchmarking to Accelerate Genomic Analysis Hackathon (Rutabaga25), organised by Alfred Hubbard, Kathryn Murie, Amy Wesolowski and Bryan Greenhouse took place at Johns Hopkins Bloomberg School of Public Health in Baltimore, USA from 11-15th August 2025, with 12 participants from 8 institutions.\n\n\n\n\n\nA rutabaga\n\n\n For more details on Rutabaga25 attendees and contributors to PGEforge, see the Contributors page",
     "crumbs": [
       "How to contribute",
       "Events and meetings",
-      "RADISH23 Hackathon"
+      "Rutabaga25 Hackathon"
     ]
   },
   {
-    "objectID": "website_docs/radish23.html#main-aims",
-    "href": "website_docs/radish23.html#main-aims",
-    "title": "RADISH23",
+    "objectID": "website_docs/rutabaga25.html#main-aims",
+    "href": "website_docs/rutabaga25.html#main-aims",
+    "title": "Rutabaga25",
     "section": "Main aims",
-    "text": "Main aims\nOur aim was to take the wide range of software tools in malaria genomic epidemiology and create community resources so that more people can use them more reliably. Over the course of 4 days, we began creating a systematic framework for analysis by curating existing software tools, identifying the gaps in commonly used tools, in addition to having broader discussions about standardizing software practices.\nOne of our main aims to create community resources that allowed anyone with basic computer skills to be able to run common Plasmodium genetic analyses locally. By framing this work within the wider context of use-cases, we made progress towards harmonizing which tools need to be chained together to answer specific questions relevant to malaria control as part of well-defined and flexible workflows.",
+    "text": "Main aims\nOur aim was to do the initial benchmarking of tools for Plasmodium genomic analysis. Each person was assigned a tool. They used pre-generated simulated datasets to evaluate that tool with a shared template, and presented the results back to the group.",
     "crumbs": [
       "How to contribute",
       "Events and meetings",
-      "RADISH23 Hackathon"
+      "Rutabaga25 Hackathon"
     ]
   },
   {
-    "objectID": "website_docs/radish23.html#outputs",
-    "href": "website_docs/radish23.html#outputs",
-    "title": "RADISH23",
+    "objectID": "website_docs/rutabaga25.html#outputs",
+    "href": "website_docs/rutabaga25.html#outputs",
+    "title": "Rutabaga25",
     "section": "Outputs",
-    "text": "Outputs\nThe event was primarily coding-based and hands-on with the aim that the materials developed for each tool will allow an end-user to go from installation of the tool on their local machine to analysis using the standardized datasets we compiled.\n\n\n\nPrior to the hackathon, we carried out a scoping/landscaping exercise to identify all available analysis tools and evaluated them against a set of software standards, identifying those that are superseded or relegated and those we would prioritize during the hackathon. With those priority tools in mind, comprehensive guides were developed for the tools, including summary documents, installation aids and tutorials.\nIn addition, we compiled simulated and empirical datasets of genomic data in common formats required as input for the various tools to allow reproducibility for end-users running the tutorials and for future uses.\nAlongside the coding tasks, there were several small break-out sessions where participants defined malaria genomic surveillance data analysis use cases and sketched workflows for each of them, including functionality requirements and mapping these functionalities to available tools.",
+    "text": "Outputs\nParticipants produced a first set of tool evaluations on the simulated datasets and presented those results to the group. Those evaluations are on the benchmarking page.",
     "crumbs": [
       "How to contribute",
       "Events and meetings",
-      "RADISH23 Hackathon"
+      "Rutabaga25 Hackathon"
     ]
   },
   {
-    "objectID": "website_docs/how_to_contribute.html#the-pgeforge-vision",
-    "href": "website_docs/how_to_contribute.html#the-pgeforge-vision",
-    "title": "Get involved",
-    "section": "The PGEforge vision",
-    "text": "The PGEforge vision\nPGEforge is a community-driven platform created by and for malaria genomic epidemiology analysis tool developers and end-users. If you are interested in contributing to these efforts, please get involved!",
+    "objectID": "website_docs/implemented_pipelines.html",
+    "href": "website_docs/implemented_pipelines.html",
+    "title": "Implemented pipelines",
+    "section": "",
+    "text": "These are analysis workflows that can be run now, or that are in development. These pipelines are assembled from tools described on this website. Multiple tools are available for most steps. Default tool choices are guided by the benchmarking.",
     "crumbs": [
-      "How to contribute",
-      "Get involved"
+      "Analysis workflows",
+      "Implemented pipelines"
     ]
   },
   {
-    "objectID": "website_docs/how_to_contribute.html#how-to-contribute-to-pgeforge",
-    "href": "website_docs/how_to_contribute.html#how-to-contribute-to-pgeforge",
-    "title": "Get involved",
-    "section": "How to contribute to PGEforge",
-    "text": "How to contribute to PGEforge\nWe are excited to have you join us and we welcome input from all areas of the research community to continuously improve and expand our platform. PGEforge aims to contribute to an inclusive and sustainable ecosystem of existing and new tools for Plasmodium genomic data analysis. From less to more involvement, there are several ways to get involved and join us in contributing to these aims. All contributors must adhere to our community rules and will be recognized as a contributor.\nBelow are some ways to get involved with current workstreams, but we also have some ideas and plans in the works for the future beyond what is currently available in PGEforge! If you want to contribute in another way that is not currently listed, please reach out to us directly.",
+    "objectID": "website_docs/implemented_pipelines.html#drug-resistance",
+    "href": "website_docs/implemented_pipelines.html#drug-resistance",
+    "title": "Implemented pipelines",
+    "section": "Drug resistance",
+    "text": "Drug resistance\nA drug resistance pipeline is available on nf-core as nf-core/plasmodiumdrugres. This pipeline estimates allele frequencies and prevalences at both single-locus and multi-locus levels. Microhaplotype data are taken as input and can be supplied in the form of an allele table or a PMO file.\nA version of this pipeline is also available on Terra. The pipeline can be loaded into a workspace and run there, although there is not a featured workspace yet. Reach out to Kathryn Murie if you would like help trying it out on Terra before it is publically available in a workspace.",
     "crumbs": [
-      "How to contribute",
-      "Get involved"
+      "Analysis workflows",
+      "Implemented pipelines"
     ]
   },
   {
-    "objectID": "website_docs/how_to_contribute.html#add-tool-to-landscaping-and-software-standards-matrices",
-    "href": "website_docs/how_to_contribute.html#add-tool-to-landscaping-and-software-standards-matrices",
-    "title": "Get involved",
-    "section": "Add tool to landscaping and software standards matrices",
-    "text": "Add tool to landscaping and software standards matrices\nLandscaping, documenting and benchmarking available Plasmodium genomic data analysis tools and any tools within the realm of Plasmodium genomic epidemiology (PGE) will require continuous updating and curation. As new tools become available, they need to be assessed and integrated into our existing framework. While we have made significant progress in identifying, documenting and evaluating tools commonly applied to Plasmodium genetic data, the tool landscaping and evaluation against software standards is not exhaustive. For example, our initial efforts focused on tools for downstream Plasmodium genetic analysis, specifically targeting tools that extract signals from already processed data and focusing only on tools applicable P. falciparum and P. vivax. In terms of tool evaluation, we focused our efforts on evaluating the tools for which resources were developed in the tutorials section. Future work could also involve other types of tools, however.\n\n\nSo far, PGEforge hosts a landscaping matrix of 40 identified tools, full documentation and evaluation of 17 tools, and complete resources (summary documents, installation instructions, and fully-worked through tutorials) developed for 11 tools.\nIn order to ensure this ‘live document’ remains up-to-date, we encourage contributions to the following areas:\n\nUpdating the documentation and filling in the gaps for remaining tools in the landscaping matrix\nEvaluating remaining tools based on software standards (these tools are highlighted in grey in the overview by tools based on software standards)\nUpdating tool scores against software standards if developers release tool updates\nAdd a new tool to landscaping and software standard matrices\n\nTo contribute to any of these areas, there are two ways to do this depending on your comfort level with using GitHub and R.\n\n\nDon’t forget to also add yourself as a contributor!\n\nDownload the relevant .csv files and edit them locally. Then open an issue on Github and attach your updated .csv files. The location of the files are described below:\n\n\nMMS_software_landscaping.csv: this is the tool landscaping matrix.\nTools_to_standards.csv: this is the evaluation of each tool with respect to the objective software standards. Please make sure you follow the evaluation criteria rubric when you score each of the criteria.\n\nPlease ensure you only modify the relevant cells or add new rows as needed\n\nFollow the Github contributor guidelines to create your own branch and PR your changes directly. Make sure you:\n\n\nAdd your headshot photo to the website_docs/img/people folder\nAdd your name in alphabetical order to the website_docs/contributors.qmd and reference your photo by using the following code ![](img/people/yourname.jpeg){fig-align=\"left\" width=\"100px\"}.",
+    "objectID": "website_docs/implemented_pipelines.html#population-genetics",
+    "href": "website_docs/implemented_pipelines.html#population-genetics",
+    "title": "Implemented pipelines",
+    "section": "Population genetics",
+    "text": "Population genetics\nA population genetics pipeline has been proposed and approved by nf-core. It is under development. Stay tuned, and reach out to Kathryn Murie if you would like to try out a pre-release version.",
     "crumbs": [
-      "How to contribute",
-      "Get involved"
-    ]
-  },
-  {
-    "objectID": "website_docs/how_to_contribute.html#develop-resources-for-a-tool",
-    "href": "website_docs/how_to_contribute.html#develop-resources-for-a-tool",
-    "title": "Get involved",
-    "section": "Develop resources for a tool",
-    "text": "Develop resources for a tool\nIf you have developed a new Plasmodium genomic data analysis tool or identified a tool that is missing tutorial resources, you can develop them and contribute them to PGEforge! Follow these steps to contribute:\n\n\nDon’t forget to also add yourself as a contributor!\nStep 1: In PGEforge we focus on Plasmodium genomic data analysis tools. The tool should be within the scope of Plasmodium genomic epidemiology data analysis.\nStep 2: Take a look at the tool landscaping in case we have already evaluated that specific tool. In some instances, we opted to not develop tutorial resources for tools where there was difficulty installing and running the software, run-time errors, or if the tool was clearly superseded by more recent tools. You will find more details in the tool landscaping. If you identify a tool that is not in the landscaping matrix, please add it.\nStep 3: If you have reached this point and have found a tool that is missing from PGEforge, great! After adding it to the landscaping and software standards matrices you can develop the tool resources. We provide all the templates that you need to get started. For every tool, we develop the following resources:\n\nSummary Document: Provide an overview of the tool, including its main purpose, use cases, license, code repository, relevant publications, and citation details. Fill in these details in the template .csv file and then “Render” the accompanying .qmd file to display the information in a nicely formatted table.\nInstallation Instructions: Write clear, step-by-step instructions for installing the tool, ensuring it is accessible to users with varying technical skills. If the tool is an R package and not already in the PlasmoGenEpi R-universe, please let us know! Otherwise, we strongly suggest you instruct users to install from R-universe.\nFully Worked Tutorials: Develop comprehensive tutorials that guide users through the entire process of using the tool to perform a specific analysis, from data import to interpretation of results. PGEforge hosts both empirical and simulated canonical datasets for the commonly used data input formats. We strongly encourage you to use these when you develop these tutorials as this ensures that they are fully reproducible.\n\nYou can find the templates for all of these documents in our Github repository and example tutorials in the Tutorials section.\nPlease make sure to follow our GitHub contribution guidelines.",
-    "crumbs": [
-      "How to contribute",
-      "Get involved"
-    ]
-  },
-  {
-    "objectID": "website_docs/how_to_contribute.html#add-yourself-as-a-contributor",
-    "href": "website_docs/how_to_contribute.html#add-yourself-as-a-contributor",
-    "title": "Get involved",
-    "section": "Add yourself as a contributor",
-    "text": "Add yourself as a contributor\nEveryone who contributes to PGEforge is listed as a contributor.\nThere are two ways to do this:\n\nOpen an issue on Github and make sure you include the following information so we can add you to the contributors list:\n\n\nFull name\nAffiliations\nHeadshot photo\n\n\nFollow the Github contributor guidelines to create your own branch and PR your changes directly. Make sure you:\n\n\nAdd your headshot photo to the website_docs/img/people folder\nAdd your name in alphabetical order to the website_docs/contributors.qmd and reference your photo by using the following code ![](img/people/yourname.jpeg){fig-align=\"left\" width=\"100px\"}.",
-    "crumbs": [
-      "How to contribute",
-      "Get involved"
-    ]
-  },
-  {
-    "objectID": "website_docs/how_to_contribute.html#contributing-guidelines-for-github",
-    "href": "website_docs/how_to_contribute.html#contributing-guidelines-for-github",
-    "title": "Get involved",
-    "section": "Contributing guidelines for GitHub",
-    "text": "Contributing guidelines for GitHub\nTo ensure a smooth and efficient collaboration process, please follow these guidelines when contributing to our GitHub repository:\n\nCreate a New Branch: Start by creating a new branch from the develop branch. This keeps your changes separate until they are ready to be reviewed and merged.\nPull Request (PR) for Review: Once you have made your changes, create a PR into the develop branch. Our team will review your PR and provide feedback or approve it for merging. Never make any changes to the main branch, and please always PR into develop.",
-    "crumbs": [
-      "How to contribute",
-      "Get involved"
-    ]
-  },
-  {
-    "objectID": "website_docs/how_to_contribute.html#thank-you",
-    "href": "website_docs/how_to_contribute.html#thank-you",
-    "title": "Get involved",
-    "section": "Thank you!",
-    "text": "Thank you!\nThank you for your interest in contributing to PGEforge. Your efforts help us build a stronger, more inclusive research community making Plasmodium genomic analysis accessible to all!",
-    "crumbs": [
-      "How to contribute",
-      "Get involved"
-    ]
-  },
-  {
-    "objectID": "website_docs/how_to_contribute.html#community-rules",
-    "href": "website_docs/how_to_contribute.html#community-rules",
-    "title": "Get involved",
-    "section": "Community rules",
-    "text": "Community rules\nPGEforge is dedicated to creating an inclusive, respectful, and engaging community. We believe in open collaboration and active participation, empowering each other to share and gain knowledge, resources, and opportunities as a community. We believe in the benefits of a wide range of perspectives, experiences and ideas. We welcome contributions from everyone who shares our goals and wants to contribute, regardless of age, gender identity, sexual orientation, disability, ethnicity, nationality, race, religion, education, level of experience, career stage, or socioeconomic status. PGEforge aims to foster a harassment-free experience for everyone and expects all contributors to demonstrate empathy, kindness, and respect, and to engage constructively with differing viewpoints. Unacceptable behaviors, including harassment, discriminatory language, and personal attacks, will not be tolerated. By fostering a positive and inclusive community, we aim to empower everyone to contribute and collaborate effectively to a vibrant and growing PGEforge community.",
-    "crumbs": [
-      "How to contribute",
-      "Get involved"
+      "Analysis workflows",
+      "Implemented pipelines"
     ]
   },
   {
@@ -1706,7 +1676,7 @@
     "href": "website_docs/contributors.html",
     "title": "Contributors",
     "section": "",
-    "text": "PGEforge was supported by the following people, listed alphabetically.\n\n\n\n\n\n\n\n\nName\n\nAffiliations\n\n\n\n\n\n\nImmunology and Infectious Disease, Harvard T.H. Chan School of Public Health\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health\n\n\n\n\nPGY-1, Internal Medicine, Duke University Medical Center\n\n\n\n\nMedical Research Council Unit The Gambia at the London School of Hygiene and Tropical Medicine\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nDepartment of Medicine, University of Massachusetts Chan Medical School\n\n\n\n\nMax Planck Institute for Infection Biology\n\n\n\n\nCentre for Innovation in Infectious Disease and Immunology Research (CIIDIR) The Institute for Mental and Physical Health and Clinical Translation (IMPACT), School of Medicine, Deakin University\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nBrown University\n\n\n\n\nLondon School of Hygiene and Tropical Medicine\n\n\n\n\nMRC Centre for Global Infectious Disease Analysis, Department of Infectious Disease Epidemiology, Imperial College London; Instituto de Microbiología, Universidad San Francisco de Quito\n\n\n\n\nBroad Institute of Harvard and MIT; Department of Organismic and Evolutionary Biology, Harvard University; Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Harvard University\n\n\n\n\nPathology and Laboratory Medicine, Brown University\n\n\n\n\nInstitut Pasteur\n\n\n\n\nMRC Centre for Global Infectious Disease Analysis, Department of Infectious Disease Epidemiology, Imperial College London\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health",
+    "text": "PGEforge was supported by the following people, listed alphabetically.\n\n\n\n\n\n\n\n\nName\n\nAffiliations\n\n\n\n\n\n\nImmunology and Infectious Disease, Harvard T.H. Chan School of Public Health\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health\n\n\n\n\nPGY-1, Internal Medicine, Duke University Medical Center\n\n\n\n\nMedical Research Council Unit The Gambia at the London School of Hygiene and Tropical Medicine\n\n\n\n\nNational Institute of Allergy and Infectious Diseases, National Institutes of Health, Bethesda, MD\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nCenter for Vaccine Development and Global Health, University of Maryland School of Medicine, Baltimore, MD, USA\n\n\n\n\nDepartment of Medicine, University of Massachusetts Chan Medical School\n\n\n\n\nMax Planck Institute for Infection Biology\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health, USA\n\n\n\n\nCentre for Innovation in Infectious Disease and Immunology Research (CIIDIR) The Institute for Mental and Physical Health and Clinical Translation (IMPACT), School of Medicine, Deakin University\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nCentre International de Recherche et de Formation en Génomique Appliquée et de Surveillance Sanitaire (CIGASS), Dakar, Sénégal\n\n\n\n\nBrown University\n\n\n\n\nKenya Medical Research Institute (KEMRI)/Walter Reed Army Institute of Research-Africa, Basic Science Laboratory, Kisumu Field Station, Kisumu, Kenya\n\n\n\n\nLondon School of Hygiene and Tropical Medicine\n\n\n\n\nMRC Centre for Global Infectious Disease Analysis, Department of Infectious Disease Epidemiology, Imperial College London; Instituto de Microbiología, Universidad San Francisco de Quito\n\n\n\n\nBroad Institute of Harvard and MIT; Department of Organismic and Evolutionary Biology, Harvard University; Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Harvard University\n\n\n\n\nPathology and Laboratory Medicine, Brown University\n\n\n\n\nInstitut Pasteur\n\n\n\n\nMRC Centre for Global Infectious Disease Analysis, Department of Infectious Disease Epidemiology, Imperial College London\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health",
     "crumbs": [
       "How to contribute",
       "Contributors"
@@ -1717,7 +1687,7 @@
     "href": "website_docs/contributors.html#main-contributors",
     "title": "Contributors",
     "section": "",
-    "text": "PGEforge was supported by the following people, listed alphabetically.\n\n\n\n\n\n\n\n\nName\n\nAffiliations\n\n\n\n\n\n\nImmunology and Infectious Disease, Harvard T.H. Chan School of Public Health\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health\n\n\n\n\nPGY-1, Internal Medicine, Duke University Medical Center\n\n\n\n\nMedical Research Council Unit The Gambia at the London School of Hygiene and Tropical Medicine\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nDepartment of Medicine, University of Massachusetts Chan Medical School\n\n\n\n\nMax Planck Institute for Infection Biology\n\n\n\n\nCentre for Innovation in Infectious Disease and Immunology Research (CIIDIR) The Institute for Mental and Physical Health and Clinical Translation (IMPACT), School of Medicine, Deakin University\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nBrown University\n\n\n\n\nLondon School of Hygiene and Tropical Medicine\n\n\n\n\nMRC Centre for Global Infectious Disease Analysis, Department of Infectious Disease Epidemiology, Imperial College London; Instituto de Microbiología, Universidad San Francisco de Quito\n\n\n\n\nBroad Institute of Harvard and MIT; Department of Organismic and Evolutionary Biology, Harvard University; Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Harvard University\n\n\n\n\nPathology and Laboratory Medicine, Brown University\n\n\n\n\nInstitut Pasteur\n\n\n\n\nMRC Centre for Global Infectious Disease Analysis, Department of Infectious Disease Epidemiology, Imperial College London\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health",
+    "text": "PGEforge was supported by the following people, listed alphabetically.\n\n\n\n\n\n\n\n\nName\n\nAffiliations\n\n\n\n\n\n\nImmunology and Infectious Disease, Harvard T.H. Chan School of Public Health\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health\n\n\n\n\nPGY-1, Internal Medicine, Duke University Medical Center\n\n\n\n\nMedical Research Council Unit The Gambia at the London School of Hygiene and Tropical Medicine\n\n\n\n\nNational Institute of Allergy and Infectious Diseases, National Institutes of Health, Bethesda, MD\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nCenter for Vaccine Development and Global Health, University of Maryland School of Medicine, Baltimore, MD, USA\n\n\n\n\nDepartment of Medicine, University of Massachusetts Chan Medical School\n\n\n\n\nMax Planck Institute for Infection Biology\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health, USA\n\n\n\n\nCentre for Innovation in Infectious Disease and Immunology Research (CIIDIR) The Institute for Mental and Physical Health and Clinical Translation (IMPACT), School of Medicine, Deakin University\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nEPPIcenter, University of California San Francisco\n\n\n\n\nCentre International de Recherche et de Formation en Génomique Appliquée et de Surveillance Sanitaire (CIGASS), Dakar, Sénégal\n\n\n\n\nBrown University\n\n\n\n\nKenya Medical Research Institute (KEMRI)/Walter Reed Army Institute of Research-Africa, Basic Science Laboratory, Kisumu Field Station, Kisumu, Kenya\n\n\n\n\nLondon School of Hygiene and Tropical Medicine\n\n\n\n\nMRC Centre for Global Infectious Disease Analysis, Department of Infectious Disease Epidemiology, Imperial College London; Instituto de Microbiología, Universidad San Francisco de Quito\n\n\n\n\nBroad Institute of Harvard and MIT; Department of Organismic and Evolutionary Biology, Harvard University; Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of Public Health, Harvard University\n\n\n\n\nPathology and Laboratory Medicine, Brown University\n\n\n\n\nInstitut Pasteur\n\n\n\n\nMRC Centre for Global Infectious Disease Analysis, Department of Infectious Disease Epidemiology, Imperial College London\n\n\n\n\nDepartment of Epidemiology, Johns Hopkins Bloomberg School of Public Health",
     "crumbs": [
       "How to contribute",
       "Contributors"
@@ -1888,7 +1858,7 @@
     "href": "benchmarking/freq_single_locus_variant.html",
     "title": "Single-locus amino acid allele frequency",
     "section": "",
-    "text": "This page presents between-tool benchmarking of single-locus amino acid allele frequency estimates. Single-locus microhaplotype allele frequency is benchmarked here. The simulated data are described in Simulated datasets. All estimates on this page use the full, 165-target MAD4HatTeR panel.\nThe tools are naive single-locus allele frequency, the incomplete data model, and dcifer.\nFor each tool, tool comparisons are made with the parameter set with the highest Lin’s CCC.\n\n\n\n\n\nEstimated frequency versus simulated frequency. The line is equality.\n\n\n\n\n\n\n\n\n\nMean absolute error within each population, in simulated-frequency bins of 0.2.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and detection for the best parameter set for each tool. Detection is the share of alleles simulated at 1% or above whose estimate is above 0.\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nDetection\nAlleles\n\n\n\n\nNaive single-locus allele frequency\nnaive_slaf_readcount\n0.999\n0.006\n1\n59237\n\n\nIncomplete data model\nidm_om_cc\n0.999\n0.008\n1\n59237\n\n\ndcifer\ndcifer_slaf_from_mhap_freqs_lrank2\n0.999\n0.007\n1\n59237\n\n\n\n\n\n\n\n\nThe same summaries binned by simulated frequency. Detection is not defined for alleles simulated below 1%.\n\n\n\n\n\n\n\n\n\nTool\nSimulated frequency\nLin’s CCC\nMAE\nDetection\n\n\n\n\nNaive single-locus allele frequency\nBelow 1%\n0.751\n0.002\nNA\n\n\nNaive single-locus allele frequency\n1-5%\n0.918\n0.004\n1\n\n\nNaive single-locus allele frequency\n5-10%\n0.649\n0.007\n1\n\n\nNaive single-locus allele frequency\n10-25%\n0.939\n0.009\n1\n\n\nNaive single-locus allele frequency\n25% and above\n0.998\n0.007\n1\n\n\nIncomplete data model\nBelow 1%\n0.701\n0.002\nNA\n\n\nIncomplete data model\n1-5%\n0.877\n0.005\n1\n\n\nIncomplete data model\n5-10%\n0.605\n0.009\n1\n\n\nIncomplete data model\n10-25%\n0.917\n0.012\n1\n\n\nIncomplete data model\n25% and above\n0.998\n0.008\n1\n\n\ndcifer\nBelow 1%\n0.006\n0.002\nNA\n\n\ndcifer\n1-5%\n0.926\n0.003\n1\n\n\ndcifer\n5-10%\n0.652\n0.007\n1\n\n\ndcifer\n10-25%\n0.926\n0.010\n1\n\n\ndcifer\n25% and above\n0.998\n0.007\n1\n\n\n\n\n\n\n\n\nThe same summaries by mean-COI category.\n\n\n\n\n\n\n\n\n\nTool\nMean COI\nLin’s CCC\nMAE\nDetection\n\n\n\n\nNaive single-locus allele frequency\nMean COI 1.26\n0.999\n0.004\n1\n\n\nNaive single-locus allele frequency\nMean COI 3.41\n0.999\n0.008\n1\n\n\nNaive single-locus allele frequency\nMean COI 5.47\n0.999\n0.006\n1\n\n\nIncomplete data model\nMean COI 1.26\n0.999\n0.004\n1\n\n\nIncomplete data model\nMean COI 3.41\n0.999\n0.010\n1\n\n\nIncomplete data model\nMean COI 5.47\n0.999\n0.009\n1\n\n\ndcifer\nMean COI 1.26\n0.999\n0.003\n1\n\n\ndcifer\nMean COI 3.41\n0.999\n0.008\n1\n\n\ndcifer\nMean COI 5.47\n0.999\n0.008\n1\n\n\n\n\n\n\n\n\n Back to top",
+    "text": "This page presents between-tool benchmarking of single-locus amino acid allele frequency estimates. Single-locus microhaplotype allele frequency is benchmarked here. The simulated data are described in Simulated datasets. All estimates on this page use the full, 165-target MAD4HatTeR panel.\nThe tools are naive single-locus allele frequency, the incomplete data model, and dcifer.\nFor each tool, tool comparisons are made with the parameter set with the highest Lin’s CCC.\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandNaive single-locus allele frequencynaive_slaf_readcountmethod = read_count_propexec/estimate_allele_frequency_naive \\\n  --aa_calls aa_calls.tsv \\\n  --output allele_frequency.tsv \\\n  --method read_count_propIncomplete data modelidm_om_ccmodel = OM_CC; lambda_initial = 0.1; eps_initial = 0.1exec/IDM_wrapper \\\n  --aa_calls aa_calls.tsv \\\n  --slaf_output slaf.tsv \\\n  --model OM_CC \\\n  --lambda_initial 0.1 \\\n  --eps_initial 0.1dciferdcifer_slaf_from_mhap_freqs_lrank2coi_lrank = 2; qstart = 0.5exec/dcifer_slaf_wrapper \\\n  --allele_table allele_table.tsv \\\n  --slaf_output microhap_frequencies.tsv \\\n  --coi_lrank 2 \\\n  --qstart 0.5\n\nexec/slaf_from_mhaps_freqs \\\n  --mhaps_slaf microhap_frequencies.tsv \\\n  --loci_of_interest_per_microhaps loci_of_interest_per_microhaps.tsv \\\n  --slaf_output slaf.tsv\n\n\n\n\n\n\n\nEstimated frequency versus simulated frequency. The line is equality.\n\n\n\n\n\n\n\n\n\nMean absolute error within each population, in simulated-frequency bins of 0.2.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and detection for the best parameter set for each tool. Detection is the share of alleles simulated at 1% or above whose estimate is above 0.\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nDetection\nAlleles\n\n\n\n\nNaive single-locus allele frequency\nnaive_slaf_readcount\n0.999\n0.006\n1\n59237\n\n\nIncomplete data model\nidm_om_cc\n0.999\n0.008\n1\n59237\n\n\ndcifer\ndcifer_slaf_from_mhap_freqs_lrank2\n0.999\n0.007\n1\n59237\n\n\n\n\n\n\n\n\nThe same summaries binned by simulated frequency. Detection is not defined for alleles simulated below 1%.\n\n\n\n\n\n\n\n\n\nTool\nSimulated frequency\nLin’s CCC\nMAE\nDetection\n\n\n\n\nNaive single-locus allele frequency\nBelow 1%\n0.751\n0.002\nNA\n\n\nNaive single-locus allele frequency\n1-5%\n0.918\n0.004\n1\n\n\nNaive single-locus allele frequency\n5-10%\n0.649\n0.007\n1\n\n\nNaive single-locus allele frequency\n10-25%\n0.939\n0.009\n1\n\n\nNaive single-locus allele frequency\n25% and above\n0.998\n0.007\n1\n\n\nIncomplete data model\nBelow 1%\n0.701\n0.002\nNA\n\n\nIncomplete data model\n1-5%\n0.877\n0.005\n1\n\n\nIncomplete data model\n5-10%\n0.605\n0.009\n1\n\n\nIncomplete data model\n10-25%\n0.917\n0.012\n1\n\n\nIncomplete data model\n25% and above\n0.998\n0.008\n1\n\n\ndcifer\nBelow 1%\n0.006\n0.002\nNA\n\n\ndcifer\n1-5%\n0.926\n0.003\n1\n\n\ndcifer\n5-10%\n0.652\n0.007\n1\n\n\ndcifer\n10-25%\n0.926\n0.010\n1\n\n\ndcifer\n25% and above\n0.998\n0.007\n1\n\n\n\n\n\n\n\n\nThe same summaries by mean-COI category.\n\n\n\n\n\n\n\n\n\nTool\nMean COI\nLin’s CCC\nMAE\nDetection\n\n\n\n\nNaive single-locus allele frequency\nMean COI 1.26\n0.999\n0.004\n1\n\n\nNaive single-locus allele frequency\nMean COI 3.41\n0.999\n0.008\n1\n\n\nNaive single-locus allele frequency\nMean COI 5.47\n0.999\n0.006\n1\n\n\nIncomplete data model\nMean COI 1.26\n0.999\n0.004\n1\n\n\nIncomplete data model\nMean COI 3.41\n0.999\n0.010\n1\n\n\nIncomplete data model\nMean COI 5.47\n0.999\n0.009\n1\n\n\ndcifer\nMean COI 1.26\n0.999\n0.003\n1\n\n\ndcifer\nMean COI 3.41\n0.999\n0.008\n1\n\n\ndcifer\nMean COI 5.47\n0.999\n0.008\n1\n\n\n\n\n\n\n\n\n Back to top",
     "crumbs": [
       "Benchmarking",
       "Single-locus variant frequency"
@@ -1910,7 +1880,7 @@
     "href": "benchmarking/ecoi.html#full-panel",
     "title": "Effective COI",
     "section": "Full panel",
-    "text": "Full panel\n\n\n\n\n\nMOIRE effective COI against the simulated effective COI. The line is equality.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and mean bias. Bias is the estimate minus the simulated effective COI.\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nMean Bias\nSamples\n\n\n\n\nMOIRE\nmoire_beta5_rel\n0.711\n0.667\n-0.511\n32000",
+    "text": "Full panel\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandMOIREmoire_beta5_relallow_relatedness = TRUE; r_alpha = 5; r_beta = 5exec/moire_wrapper \\\n  --allele_table allele_table.tsv \\\n  --effective_coi_output effective_coi.tsv \\\n  --allow_relatedness TRUE \\\n  --r_alpha 5 \\\n  --r_beta 5 \\\n  --threads 3\n\n\n\n\n\n\n\nMOIRE effective COI against the simulated effective COI. The line is equality.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and mean bias. Bias is the estimate minus the simulated effective COI.\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nMean Bias\nSamples\n\n\n\n\nMOIRE\nmoire_beta5_rel\n0.711\n0.667\n-0.511\n32000",
     "crumbs": [
       "Benchmarking",
       "Effective COI"
@@ -1921,7 +1891,7 @@
     "href": "benchmarking/ecoi.html#target-panel",
     "title": "Effective COI",
     "section": "15-target panel",
-    "text": "15-target panel\n\n\n\n\n\nMOIRE effective COI against the simulated effective COI. The line is equality.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and mean bias. Bias is the estimate minus the simulated effective COI.\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nMean Bias\nSamples\n\n\n\n\nMOIRE\nmoire_norel_pt\n0.809\n0.671\n-0.119\n32000",
+    "text": "15-target panel\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandMOIREmoire_beta5_relallow_relatedness = TRUE; r_alpha = 5; r_beta = 5exec/moire_wrapper \\\n  --allele_table allele_table.tsv \\\n  --effective_coi_output effective_coi.tsv \\\n  --allow_relatedness TRUE \\\n  --r_alpha 5 \\\n  --r_beta 5 \\\n  --threads 3\n\n\n\n\n\n\n\nMOIRE effective COI against the simulated effective COI. The line is equality.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and mean bias. Bias is the estimate minus the simulated effective COI.\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nMean Bias\nSamples\n\n\n\n\nMOIRE\nmoire_beta5_rel\n0.689\n0.694\n-0.567\n32000",
     "crumbs": [
       "Benchmarking",
       "Effective COI"
@@ -1943,7 +1913,7 @@
     "href": "benchmarking/coi_mean.html#full-panel",
     "title": "Population mean COI",
     "section": "Full panel",
-    "text": "Full panel\n\n\n\n\n\nSimulated versus estimated population mean COI. Each point is a population. The line is equality.\n\n\n\n\n\n\n\n\n\nMean estimate for every tool at low, medium, and high simulated mean COI. The red line is the mean of the simulated population means in that category.\n\n\n\n\n\n\n\n\n\nMean absolute error for every tool at low, medium, and high simulated mean COI.",
+    "text": "Full panel\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandNaive COInaive_coi_int01method = integer_method; integer_threshold = 1exec/estimate_coi_naive \\\n  --allele_table allele_table.tsv \\\n  --output coi.tsv \\\n  --method integer_method \\\n  --integer_threshold 1MOIREmoire_beta5_relallow_relatedness = TRUE; r_alpha = 5; r_beta = 5exec/moire_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --allow_relatedness TRUE \\\n  --r_alpha 5 \\\n  --r_beta 5 \\\n  --threads 3TheREALMcCOILtherealmccoil_proportionalmodel = proportionalexec/THEREALMcCOIL_wrapper \\\n  --snp_calls snp_calls.tsv \\\n  --coi_output coi.tsv \\\n  --slaf_output slaf.tsv \\\n  --model proportionalcoiafcoiaf_mc40_se001 (frequency score)seq_error = 0.001; max_coi = 40exec/coiaf_wrapper \\\n  --snp_calls snp_calls.tsv \\\n  --output coi.tsv \\\n  --seq_error 0.001 \\\n  --max_coi 40SNP-slicesnpslice_multi_a3p0 (consensus weighted)model = multinomial; dict_prior = empirical; loci_limit = 20; alpha = 3; gap = 100exec/snpslice_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --model multinomial \\\n  --loci_limit 20 \\\n  --alpha 3 \\\n  --gap 100 \\\n  --dict_prior empirical \\\n  --loci_groups loci_groups.tsv\n\n\n\n\n\n\n\nSimulated versus estimated population mean COI. Each point is a population. The line is equality.\n\n\n\n\n\n\n\n\n\nMean estimate for every tool at low, medium, and high simulated mean COI. The red line is the mean of the simulated population means in that category.\n\n\n\n\n\n\n\n\n\nMean absolute error for every tool at low, medium, and high simulated mean COI.",
     "crumbs": [
       "Benchmarking",
       "Population mean COI"
@@ -1954,7 +1924,7 @@
     "href": "benchmarking/coi_mean.html#target-panel",
     "title": "Population mean COI",
     "section": "15-target panel",
-    "text": "15-target panel\n\n\n\n\n\nSimulated versus estimated population mean COI. Each point is a population. The line is equality.\n\n\n\n\n\n\n\n\n\nMean estimate for every tool at low, medium, and high simulated mean COI. The red line is the mean of the simulated population means in that category.\n\n\n\n\n\n\n\n\n\nMean absolute error for every tool at low, medium, and high simulated mean COI.",
+    "text": "15-target panel\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandNaive COInaive_coi_int01method = integer_method; integer_threshold = 1exec/estimate_coi_naive \\\n  --allele_table allele_table.tsv \\\n  --output coi.tsv \\\n  --method integer_method \\\n  --integer_threshold 1MOIREmoire_beta5_relallow_relatedness = TRUE; r_alpha = 5; r_beta = 5exec/moire_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --allow_relatedness TRUE \\\n  --r_alpha 5 \\\n  --r_beta 5 \\\n  --threads 3TheREALMcCOILtherealmccoil_proportionalmodel = proportionalexec/THEREALMcCOIL_wrapper \\\n  --snp_calls snp_calls.tsv \\\n  --coi_output coi.tsv \\\n  --slaf_output slaf.tsv \\\n  --model proportionalcoiafcoiaf_mc25_se001 (variant score)seq_error = 0.001; max_coi = 25exec/coiaf_wrapper \\\n  --snp_calls snp_calls.tsv \\\n  --output coi.tsv \\\n  --seq_error 0.001 \\\n  --max_coi 25SNP-slicesnpslice_multi_coionly_l10 (coi)model = multinomial; loci_limit = 10; alpha = 1.5; gap = 100exec/snpslice_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --model multinomial \\\n  --loci_limit 10 \\\n  --alpha 1.5 \\\n  --gap 100\n\n\n\n\n\n\n\nSimulated versus estimated population mean COI. Each point is a population. The line is equality.\n\n\n\n\n\n\n\n\n\nMean estimate for every tool at low, medium, and high simulated mean COI. The red line is the mean of the simulated population means in that category.\n\n\n\n\n\n\n\n\n\nMean absolute error for every tool at low, medium, and high simulated mean COI.",
     "crumbs": [
       "Benchmarking",
       "Population mean COI"
@@ -1976,7 +1946,7 @@
     "href": "benchmarking/coi_sample.html#full-panel",
     "title": "Sample-level COI",
     "section": "Full panel",
-    "text": "Full panel\n\n\n\n\n\nCOI estimates for all simulated samples with a true COI of 1 through 9. The line is equality, and the vertical axis stops at 15.\n\n\n\n\n\n\n\n\n\nLin’s concordance within each population for the best parameter set, on samples whose simulated COI is 2 through 9. The dotted line is at 0.95.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and mean bias on samples whose simulated COI is 2 through 9. Monoclonal recall is the proportion of samples with simulated COI of 1 with an estimate &lt; 1.5.\n\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nMean Bias\nSamples\nMonoclonal recall\n\n\n\n\nNaive COI\nnaive_coi_int01\n0.519\n1.055\n-0.765\n17684\n0.976\n\n\nMOIRE\nmoire_beta5_rel\n0.692\n1.094\n0.160\n17684\n1.000\n\n\nTheREALMcCOIL\ntherealmccoil_proportional\n0.635\n0.912\n-0.829\n17684\n1.000\n\n\ncoiaf\ncoiaf_mc25_se001 (variant score)\n0.449\n1.443\n-1.118\n17684\n1.000\n\n\nSNP-slice\nsnpslice_multi_a1p5_mixed (consensus weighted)\n0.610\n1.453\n0.425\n17684\n1.000\n\n\n\n\n\n\n\n\n\n\nMean absolute error within each population at each simulated COI from 1 through 9. Populations with a mean absolute error of 6 or above are omitted.\n\n\n\n\n\n\n\n\n\nMean error within each population at each simulated COI from 1 through 9. Mean error is the estimate minus the simulated COI. The red line is zero. Populations with a mean absolute error of 6 or above are omitted.\n\n\n\n\n\n\n\n\n\nShare of samples with simulated COI 1 whose estimate is below 1.5.",
+    "text": "Full panel\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandNaive COInaive_coi_int01method = integer_method; integer_threshold = 1exec/estimate_coi_naive \\\n  --allele_table allele_table.tsv \\\n  --output coi.tsv \\\n  --method integer_method \\\n  --integer_threshold 1MOIREmoire_beta5_relallow_relatedness = TRUE; r_alpha = 5; r_beta = 5exec/moire_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --allow_relatedness TRUE \\\n  --r_alpha 5 \\\n  --r_beta 5 \\\n  --threads 3TheREALMcCOILtherealmccoil_proportionalmodel = proportionalexec/THEREALMcCOIL_wrapper \\\n  --snp_calls snp_calls.tsv \\\n  --coi_output coi.tsv \\\n  --slaf_output slaf.tsv \\\n  --model proportionalcoiafcoiaf_mc25_se001 (variant score)seq_error = 0.001; max_coi = 25exec/coiaf_wrapper \\\n  --snp_calls snp_calls.tsv \\\n  --output coi.tsv \\\n  --seq_error 0.001 \\\n  --max_coi 25SNP-slicesnpslice_multi_a1p5_mixed (consensus weighted)model = multinomial; dict_prior = empirical; loci_limit = 20; alpha = 1.5; gap = 100exec/snpslice_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --model multinomial \\\n  --loci_limit 20 \\\n  --alpha 1.5 \\\n  --gap 100 \\\n  --dict_prior empirical \\\n  --loci_groups loci_groups.tsv\n\n\n\n\n\n\n\nCOI estimates for all simulated samples with a true COI of 1 through 9. The line is equality, and the vertical axis stops at 15.\n\n\n\n\n\n\n\n\n\nLin’s concordance within each population for the best parameter set, on samples whose simulated COI is 2 through 9. The dotted line is at 0.95.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and mean bias on samples whose simulated COI is 2 through 9. Monoclonal recall is the proportion of samples with simulated COI of 1 with an estimate &lt; 1.5.\n\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nMean Bias\nSamples\nMonoclonal recall\n\n\n\n\nNaive COI\nnaive_coi_int01\n0.519\n1.055\n-0.765\n17684\n0.976\n\n\nMOIRE\nmoire_beta5_rel\n0.692\n1.094\n0.160\n17684\n1.000\n\n\nTheREALMcCOIL\ntherealmccoil_proportional\n0.626\n0.921\n-0.831\n17684\n1.000\n\n\ncoiaf\ncoiaf_mc25_se001 (variant score)\n0.449\n1.443\n-1.118\n17684\n1.000\n\n\nSNP-slice\nsnpslice_multi_a1p5_mixed (consensus weighted)\n0.610\n1.460\n0.455\n17684\n1.000\n\n\n\n\n\n\n\n\n\n\nMean absolute error within each population at each simulated COI from 1 through 9. Populations with a mean absolute error of 6 or above are omitted.\n\n\n\n\n\n\n\n\n\nMean error within each population at each simulated COI from 1 through 9. Mean error is the estimate minus the simulated COI. The red line is zero. Populations with a mean absolute error of 6 or above are omitted.\n\n\n\n\n\n\n\n\n\nShare of samples with simulated COI 1 whose estimate is below 1.5.",
     "crumbs": [
       "Benchmarking",
       "Sample-level COI"
@@ -1987,7 +1957,7 @@
     "href": "benchmarking/coi_sample.html#target-panel",
     "title": "Sample-level COI",
     "section": "15-target panel",
-    "text": "15-target panel\n\n\n\n\n\nCOI estimates for all simulated samples with a true COI of 1 through 9. The line is equality, and the vertical axis stops at 15.\n\n\n\n\n\n\n\n\n\nLin’s concordance within each population for the best parameter set, on samples whose simulated COI is 2 through 9. The dotted line is at 0.95.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and mean bias on samples whose simulated COI is 2 through 9. Monoclonal recall is the proportion of samples with simulated COI of 1 with an estimate &lt; 1.5.\n\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nMean Bias\nSamples\nMonoclonal recall\n\n\n\n\nNaive COI\nnaive_coi_int01\n0.510\n1.369\n0.102\n17684\n1.000\n\n\nMOIRE\nmoire_norel_pt\n0.599\n1.150\n-0.684\n17684\n1.000\n\n\nTheREALMcCOIL\ntherealmccoil_proportional\n0.491\n1.635\n0.404\n17684\n0.989\n\n\ncoiaf\ncoiaf_mc25_se001 (variant score)\n0.276\n2.284\n-0.137\n17684\n1.000\n\n\nSNP-slice\nsnpslice_multi_coionly_l10 (coi)\n0.435\n1.652\n0.065\n17684\n1.000\n\n\n\n\n\n\n\n\n\n\nMean absolute error within each population at each simulated COI from 1 through 9. Populations with a mean absolute error of 6 or above are omitted.\n\n\n\n\n\n\n\n\n\nMean error within each population at each simulated COI from 1 through 9. Mean error is the estimate minus the simulated COI. The red line is zero. Populations with a mean absolute error of 6 or above are omitted.\n\n\n\n\n\n\n\n\n\nShare of samples with simulated COI 1 whose estimate is below 1.5.",
+    "text": "15-target panel\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandNaive COInaive_coi_int01method = integer_method; integer_threshold = 1exec/estimate_coi_naive \\\n  --allele_table allele_table.tsv \\\n  --output coi.tsv \\\n  --method integer_method \\\n  --integer_threshold 1MOIREmoire_beta5_relallow_relatedness = TRUE; r_alpha = 5; r_beta = 5exec/moire_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --allow_relatedness TRUE \\\n  --r_alpha 5 \\\n  --r_beta 5 \\\n  --threads 3TheREALMcCOILtherealmccoil_proportionalmodel = proportionalexec/THEREALMcCOIL_wrapper \\\n  --snp_calls snp_calls.tsv \\\n  --coi_output coi.tsv \\\n  --slaf_output slaf.tsv \\\n  --model proportionalcoiafcoiaf_mc25_se001 (variant score)seq_error = 0.001; max_coi = 25exec/coiaf_wrapper \\\n  --snp_calls snp_calls.tsv \\\n  --output coi.tsv \\\n  --seq_error 0.001 \\\n  --max_coi 25SNP-slicesnpslice_multi_coionly_l10 (coi)model = multinomial; loci_limit = 10; alpha = 1.5; gap = 100exec/snpslice_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --model multinomial \\\n  --loci_limit 10 \\\n  --alpha 1.5 \\\n  --gap 100\n\n\n\n\n\n\n\nCOI estimates for all simulated samples with a true COI of 1 through 9. The line is equality, and the vertical axis stops at 15.\n\n\n\n\n\n\n\n\n\nLin’s concordance within each population for the best parameter set, on samples whose simulated COI is 2 through 9. The dotted line is at 0.95.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and mean bias on samples whose simulated COI is 2 through 9. Monoclonal recall is the proportion of samples with simulated COI of 1 with an estimate &lt; 1.5.\n\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nMean Bias\nSamples\nMonoclonal recall\n\n\n\n\nNaive COI\nnaive_coi_int01\n0.485\n1.094\n-1.020\n17684\n1.000\n\n\nMOIRE\nmoire_beta5_rel\n0.692\n1.133\n0.145\n17684\n1.000\n\n\nTheREALMcCOIL\ntherealmccoil_proportional\n0.518\n1.541\n0.301\n17684\n0.988\n\n\ncoiaf\ncoiaf_mc25_se001 (variant score)\n0.275\n2.284\n-0.153\n17684\n1.000\n\n\nSNP-slice\nsnpslice_multi_coionly_l10 (coi)\n0.436\n1.649\n0.054\n17684\n1.000\n\n\n\n\n\n\n\n\n\n\nMean absolute error within each population at each simulated COI from 1 through 9. Populations with a mean absolute error of 6 or above are omitted.\n\n\n\n\n\n\n\n\n\nMean error within each population at each simulated COI from 1 through 9. Mean error is the estimate minus the simulated COI. The red line is zero. Populations with a mean absolute error of 6 or above are omitted.\n\n\n\n\n\n\n\n\n\nShare of samples with simulated COI 1 whose estimate is below 1.5.",
     "crumbs": [
       "Benchmarking",
       "Sample-level COI"
@@ -2009,7 +1979,7 @@
     "href": "benchmarking/freq_multi_locus_variant.html#biallelic-groups",
     "title": "Multi-locus allele frequency",
     "section": "Biallelic groups",
-    "text": "Biallelic groups\n\n\n\n\n\nEstimated frequency versus simulated frequency after the 1% filter. The line is equality.\n\n\n\n\n\n\n\n\n\nPrecision and recall without the 1% filter. Precision is the proportion of calls that were correct (i.e., present in the simulated population). Recall is the proportion of simulated haplotypes that were estimated by the tool.\n\n\n\n\n\n\n\n\n\nPrecision and recall after the 1% filter. Precision is the proportion of calls that were correct (i.e., present in the simulated population). Recall is the proportion of simulated haplotypes that were estimated by the tool.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and detection. Detection is the share of alleles simulated at 1% or above whose estimate is above 0.\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nDetection\nAlleles\n\n\n\n\nNaive multi-locus frequency\nnaive_mlafp_wsaf\n0.992\n0.015\n0.843\n3858\n\n\nFreqEstimationModel\nfem_coi3\n0.992\n0.015\n0.907\n3897\n\n\nMultiLociBiallelicModel\nmlbm_default\n0.992\n0.016\n0.846\n4111\n\n\nSNP-slice\nsnpslice_multi_a1p5\n0.998\n0.008\n0.931\n3970",
+    "text": "Biallelic groups\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandNaive multi-locus frequencynaive_mlafp_wsafmethod = wsaf_propexec/multilocus_prevfreq_naive \\\n  --aa_calls aa_calls.tsv \\\n  --output mlafp.tsv \\\n  --method wsaf_prop \\\n  --loci_groups loci_groups.tsvFreqEstimationModelfem_coi3coi = 3; moi_max = 8; no_traces_preburnin = 2500; thinning_interval = 4exec/FreqEstimationModel_wrapper \\\n  --aa_calls aa_calls.tsv \\\n  --mlaf_output mlaf.tsv \\\n  --coi 3 \\\n  --moi_max 8 \\\n  --no_traces_preburnin 2500 \\\n  --thinning_interval 4 \\\n  --loci_groups loci_groups.tsvMultiLociBiallelicModelmlbm_default—exec/MultiLociBiallelicModel_wrapper \\\n  --aa_calls aa_calls.tsv \\\n  --mlaf_output mlaf.tsv \\\n  --loci_groups loci_groups.tsvSNP-slicesnpslice_multi_a1p5model = multinomial; dict_prior = empirical; loci_limit = 20; alpha = 1.5; gap = 100exec/snpslice_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --mlaf_output mlaf.tsv \\\n  --model multinomial \\\n  --loci_limit 20 \\\n  --alpha 1.5 \\\n  --gap 100 \\\n  --dict_prior empirical \\\n  --loci_groups loci_groups.tsv\n\n\n\n\n\n\n\nEstimated frequency versus simulated frequency after the 1% filter. The line is equality.\n\n\n\n\n\n\n\n\n\nPrecision and recall without the 1% filter. Precision is the proportion of calls that were correct (i.e., present in the simulated population). Recall is the proportion of simulated haplotypes that were estimated by the tool.\n\n\n\n\n\n\n\n\n\nPrecision and recall after the 1% filter. Precision is the proportion of calls that were correct (i.e., present in the simulated population). Recall is the proportion of simulated haplotypes that were estimated by the tool.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and detection. Detection is the share of alleles simulated at 1% or above whose estimate is above 0.\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nDetection\nAlleles\n\n\n\n\nNaive multi-locus frequency\nnaive_mlafp_wsaf\n0.992\n0.015\n0.843\n3858\n\n\nFreqEstimationModel\nfem_coi3\n0.992\n0.015\n0.907\n3897\n\n\nMultiLociBiallelicModel\nmlbm_default\n0.992\n0.016\n0.846\n4111\n\n\nSNP-slice\nsnpslice_multi_a1p5\n0.998\n0.008\n0.932\n3939",
     "crumbs": [
       "Benchmarking",
       "Multi-locus variant frequency"
@@ -2020,7 +1990,7 @@
     "href": "benchmarking/freq_multi_locus_variant.html#drug-resistance-groups",
     "title": "Multi-locus allele frequency",
     "section": "Drug-resistance groups",
-    "text": "Drug-resistance groups\n\n\n\n\n\nEstimated frequency versus simulated frequency after the 1% filter. The line is equality.\n\n\n\n\n\n\n\n\n\nPrecision and recall without the 1% filter. Precision is the proportion of calls that were correct (i.e., present in the simulated population). Recall is the proportion of simulated haplotypes that were estimated by the tool.\n\n\n\n\n\n\n\n\n\nPrecision and recall after the 1% filter. Precision is the proportion of calls that were correct (i.e., present in the simulated population). Recall is the proportion of simulated haplotypes that were estimated by the tool.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and detection. Detection is the share of alleles simulated at 1% or above whose estimate is above 0.\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nDetection\nAlleles\n\n\n\n\nNaive multi-locus frequency\nnaive_mlafp_wsaf\n0.993\n0.021\n0.882\n1458\n\n\nSNP-slice\nsnpslice_multi_a1p5_unif\n0.998\n0.011\n0.932\n1478",
+    "text": "Drug-resistance groups\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandNaive multi-locus frequencynaive_mlafp_wsafmethod = wsaf_propexec/multilocus_prevfreq_naive \\\n  --aa_calls aa_calls.tsv \\\n  --output mlafp.tsv \\\n  --method wsaf_prop \\\n  --loci_groups loci_groups.tsvSNP-slicesnpslice_multi_a1p5_unifmodel = multinomial; dict_prior = uniform; loci_limit = 20; alpha = 1.5; gap = 100exec/snpslice_wrapper \\\n  --allele_table allele_table.tsv \\\n  --coi_output coi.tsv \\\n  --mlaf_output mlaf.tsv \\\n  --model multinomial \\\n  --loci_limit 20 \\\n  --alpha 1.5 \\\n  --gap 100 \\\n  --dict_prior uniform \\\n  --loci_groups loci_groups.tsv\n\n\n\n\n\n\n\nEstimated frequency versus simulated frequency after the 1% filter. The line is equality.\n\n\n\n\n\n\n\n\n\nPrecision and recall without the 1% filter. Precision is the proportion of calls that were correct (i.e., present in the simulated population). Recall is the proportion of simulated haplotypes that were estimated by the tool.\n\n\n\n\n\n\n\n\n\nPrecision and recall after the 1% filter. Precision is the proportion of calls that were correct (i.e., present in the simulated population). Recall is the proportion of simulated haplotypes that were estimated by the tool.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and detection. Detection is the share of alleles simulated at 1% or above whose estimate is above 0.\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nDetection\nAlleles\n\n\n\n\nNaive multi-locus frequency\nnaive_mlafp_wsaf\n0.993\n0.021\n0.882\n1458\n\n\nSNP-slice\nsnpslice_multi_a1p5_unif\n0.998\n0.011\n0.940\n1474",
     "crumbs": [
       "Benchmarking",
       "Multi-locus variant frequency"
@@ -2031,7 +2001,7 @@
     "href": "benchmarking/freq_single_microhaplotype.html",
     "title": "Single-locus microhaplotype allele frequency",
     "section": "",
-    "text": "This page presents between-tool benchmarking of single-locus microhaplotype allele frequency estimates. Single-locus amino acid allele frequency is benchmarked here. The simulated data are described in Simulated datasets. All estimates on this page use the full, 165-target MAD4HatTeR panel.\nThe tools are MOIRE, dcifer, and naive single-locus allele frequency.\nFor each tool, the parameter set used for comparison is the one with the highest Lin’s concordance.\n\n\n\n\n\nEstimated frequency versus simulated frequency. The line is equality.\n\n\n\n\n\n\n\n\n\nMean absolute error within each population, in simulated-frequency bins of 0.2, for the parameter set with the highest Lin’s concordance.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and detection for the best parameter set for each tool. Detection is the share of alleles simulated at 1% or above whose estimate is above 0.\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nDetection\nAlleles\n\n\n\n\nMOIRE\nmoire_beta5_rel\n0.999\n0.007\n1\n70030\n\n\ndcifer\ndcifer_mhap_freqs_lrank2\n0.999\n0.007\n1\n70030\n\n\nNaive microhaplotype frequency\nnaive_mhap_freqs_readcount\n1.000\n0.006\n1\n70030\n\n\n\n\n\n\n\n\nThe same summaries binned by simulated frequency. Detection is not defined for alleles simulated below 1%.\n\n\n\n\n\n\n\n\n\nTool\nSimulated frequency\nLin’s CCC\nMAE\nDetection\n\n\n\n\nMOIRE\nBelow 1%\n0.719\n0.002\nNA\n\n\nMOIRE\n1-5%\n0.901\n0.004\n1\n\n\nMOIRE\n5-10%\n0.766\n0.007\n1\n\n\nMOIRE\n10-25%\n0.922\n0.011\n1\n\n\nMOIRE\n25% and above\n0.996\n0.012\n1\n\n\ndcifer\nBelow 1%\n0.736\n0.001\nNA\n\n\ndcifer\n1-5%\n0.907\n0.003\n1\n\n\ndcifer\n5-10%\n0.793\n0.007\n1\n\n\ndcifer\n10-25%\n0.926\n0.011\n1\n\n\ndcifer\n25% and above\n0.997\n0.011\n1\n\n\nNaive microhaplotype frequency\nBelow 1%\n0.734\n0.002\nNA\n\n\nNaive microhaplotype frequency\n1-5%\n0.912\n0.004\n1\n\n\nNaive microhaplotype frequency\n5-10%\n0.839\n0.007\n1\n\n\nNaive microhaplotype frequency\n10-25%\n0.961\n0.009\n1\n\n\nNaive microhaplotype frequency\n25% and above\n0.999\n0.009\n1\n\n\n\n\n\n\n\n\nThe same summaries by mean-COI category.\n\n\n\n\n\n\n\n\n\nTool\nMean COI\nLin’s CCC\nMAE\nDetection\n\n\n\n\nMOIRE\nMean COI 1.26\n1.000\n0.005\n1\n\n\nMOIRE\nMean COI 3.41\n0.999\n0.007\n1\n\n\nMOIRE\nMean COI 5.47\n0.998\n0.007\n1\n\n\ndcifer\nMean COI 1.26\n1.000\n0.004\n1\n\n\ndcifer\nMean COI 3.41\n0.999\n0.007\n1\n\n\ndcifer\nMean COI 5.47\n0.999\n0.007\n1\n\n\nNaive microhaplotype frequency\nMean COI 1.26\n1.000\n0.005\n1\n\n\nNaive microhaplotype frequency\nMean COI 3.41\n0.999\n0.006\n1\n\n\nNaive microhaplotype frequency\nMean COI 5.47\n1.000\n0.005\n1\n\n\n\n\n\n\n\n\n Back to top",
+    "text": "This page presents between-tool benchmarking of single-locus microhaplotype allele frequency estimates. Single-locus amino acid allele frequency is benchmarked here. The simulated data are described in Simulated datasets. All estimates on this page use the full, 165-target MAD4HatTeR panel.\nThe tools are MOIRE, dcifer, and naive single-locus allele frequency.\nFor each tool, the parameter set used for comparison is the one with the highest Lin’s concordance.\n\n\nParameter set chosen for each tool, and the PGEcore command that runs it. Input and output file names are examples. The parameters are the settings that we found to impact accuracy. There may be additional parameters for each tool that were left as the default from the tool.ToolParameter setParametersPGEcore commandMOIREmoire_beta5_relallow_relatedness = TRUE; r_alpha = 5; r_beta = 5exec/moire_wrapper \\\n  --allele_table allele_table.tsv \\\n  --allele_freq_output allele_frequencies.tsv \\\n  --allow_relatedness TRUE \\\n  --r_alpha 5 \\\n  --r_beta 5 \\\n  --threads 3dciferdcifer_mhap_freqs_lrank2coi_lrank = 2; qstart = 0.5exec/dcifer_slaf_wrapper \\\n  --allele_table allele_table.tsv \\\n  --slaf_output microhap_frequencies.tsv \\\n  --coi_lrank 2 \\\n  --qstart 0.5Naive microhaplotype frequencynaive_mhap_freqs_readcountmethod = read_count_propexec/estimate_allele_frequency_naive \\\n  --allele_table allele_table.tsv \\\n  --output microhap_frequencies.tsv \\\n  --method read_count_prop\n\n\n\n\n\n\n\nEstimated frequency versus simulated frequency. The line is equality.\n\n\n\n\n\n\n\n\n\nMean absolute error within each population, in simulated-frequency bins of 0.2, for the parameter set with the highest Lin’s concordance.\n\n\n\n\n\n\n\nLin’s concordance, mean absolute error, and detection for the best parameter set for each tool. Detection is the share of alleles simulated at 1% or above whose estimate is above 0.\n\n\n\n\n\n\n\n\n\n\nTool\nBest parameter set\nLin’s CCC\nMAE\nDetection\nAlleles\n\n\n\n\nMOIRE\nmoire_beta5_rel\n0.999\n0.007\n1\n70030\n\n\ndcifer\ndcifer_mhap_freqs_lrank2\n0.999\n0.007\n1\n70030\n\n\nNaive microhaplotype frequency\nnaive_mhap_freqs_readcount\n1.000\n0.006\n1\n70030\n\n\n\n\n\n\n\n\nThe same summaries binned by simulated frequency. Detection is not defined for alleles simulated below 1%.\n\n\n\n\n\n\n\n\n\nTool\nSimulated frequency\nLin’s CCC\nMAE\nDetection\n\n\n\n\nMOIRE\nBelow 1%\n0.719\n0.002\nNA\n\n\nMOIRE\n1-5%\n0.901\n0.004\n1\n\n\nMOIRE\n5-10%\n0.766\n0.007\n1\n\n\nMOIRE\n10-25%\n0.922\n0.011\n1\n\n\nMOIRE\n25% and above\n0.996\n0.012\n1\n\n\ndcifer\nBelow 1%\n0.736\n0.001\nNA\n\n\ndcifer\n1-5%\n0.907\n0.003\n1\n\n\ndcifer\n5-10%\n0.793\n0.007\n1\n\n\ndcifer\n10-25%\n0.926\n0.011\n1\n\n\ndcifer\n25% and above\n0.997\n0.011\n1\n\n\nNaive microhaplotype frequency\nBelow 1%\n0.734\n0.002\nNA\n\n\nNaive microhaplotype frequency\n1-5%\n0.912\n0.004\n1\n\n\nNaive microhaplotype frequency\n5-10%\n0.839\n0.007\n1\n\n\nNaive microhaplotype frequency\n10-25%\n0.961\n0.009\n1\n\n\nNaive microhaplotype frequency\n25% and above\n0.999\n0.009\n1\n\n\n\n\n\n\n\n\nThe same summaries by mean-COI category.\n\n\n\n\n\n\n\n\n\nTool\nMean COI\nLin’s CCC\nMAE\nDetection\n\n\n\n\nMOIRE\nMean COI 1.26\n1.000\n0.005\n1\n\n\nMOIRE\nMean COI 3.41\n0.999\n0.007\n1\n\n\nMOIRE\nMean COI 5.47\n0.998\n0.007\n1\n\n\ndcifer\nMean COI 1.26\n1.000\n0.004\n1\n\n\ndcifer\nMean COI 3.41\n0.999\n0.007\n1\n\n\ndcifer\nMean COI 5.47\n0.999\n0.007\n1\n\n\nNaive microhaplotype frequency\nMean COI 1.26\n1.000\n0.005\n1\n\n\nNaive microhaplotype frequency\nMean COI 3.41\n0.999\n0.006\n1\n\n\nNaive microhaplotype frequency\nMean COI 5.47\n1.000\n0.005\n1\n\n\n\n\n\n\n\n\n Back to top",
     "crumbs": [
       "Benchmarking",
       "Single-locus microhaplotype frequency"
@@ -2209,80 +2179,150 @@
     ]
   },
   {
-    "objectID": "website_docs/future_work.html#the-pgeforge-vision",
-    "href": "website_docs/future_work.html#the-pgeforge-vision",
-    "title": "What’s in store for the future?",
+    "objectID": "website_docs/how_to_contribute.html#the-pgeforge-vision",
+    "href": "website_docs/how_to_contribute.html#the-pgeforge-vision",
+    "title": "Get involved",
     "section": "The PGEforge vision",
     "text": "The PGEforge vision\nPGEforge is a community-driven platform created by and for malaria genomic epidemiology analysis tool developers and end-users. If you are interested in contributing to these efforts, please get involved!",
     "crumbs": [
       "How to contribute",
-      "Future work"
+      "Get involved"
     ]
   },
   {
-    "objectID": "website_docs/future_work.html#tool-benchmarking",
-    "href": "website_docs/future_work.html#tool-benchmarking",
-    "title": "What’s in store for the future?",
-    "section": "Tool benchmarking",
-    "text": "Tool benchmarking\nThe process of evaluating tools involves assessing their adherence to objective software standards from both the end-user and developer perspectives. This is a great way to determine how well we are doing at making our tools accessible and usable by anyone. However, it is equally important to evaluate how well tools perform their intended functions and how they compare to other tools designed for the same purpose.\nThis type of evaluation could be achieved through formal benchmarking of different tools and their analysis functionalities. We can use canonical simulated datasets with known ground truth to evaluate the accuracy, sensitivity, and specificity of the tools in producing desired outcomes. What do we mean by ground truth? For example, we can simulate data to have specific data features that we are interested in benchmarking, including complexity of infection (COI), missingness, sequencing errors and parasitemia. We can then evaluate how well the tools estimate these features. With empirical “real-world” datasets, a ground truth may not be known, but we can use these datasets to compare consistency of each tool obtaining the same outcomes.\nBy systematically benchmarking tools against known datasets, we can ensure that the tools not only meet software standards but also perform reliably in practical applications, such as key use cases for Plasmodium genomic epidemiology. We plan to host these types of benchmarking resources and results in PGEforge in the near future.\n\n\nOngoing work in this space includes benchmarking COI estimation tools.",
+    "objectID": "website_docs/how_to_contribute.html#how-to-contribute-to-pgeforge",
+    "href": "website_docs/how_to_contribute.html#how-to-contribute-to-pgeforge",
+    "title": "Get involved",
+    "section": "How to contribute to PGEforge",
+    "text": "How to contribute to PGEforge\nWe are excited to have you join us and we welcome input from all areas of the research community to continuously improve and expand our platform. PGEforge aims to contribute to an inclusive and sustainable ecosystem of existing and new tools for Plasmodium genomic data analysis. From less to more involvement, there are several ways to get involved and join us in contributing to these aims. All contributors must adhere to our community rules and will be recognized as a contributor.\nBelow are some ways to get involved with current workstreams. If you want to contribute in another way that is not currently listed, please reach out to us directly.",
     "crumbs": [
       "How to contribute",
-      "Future work"
+      "Get involved"
     ]
   },
   {
-    "objectID": "website_docs/future_work.html#adding-and-evaluating-more-tools",
-    "href": "website_docs/future_work.html#adding-and-evaluating-more-tools",
-    "title": "What’s in store for the future?",
-    "section": "Adding and evaluating more tools",
-    "text": "Adding and evaluating more tools\nOur initial efforts to landscape available tools were focused on tools for downstream Plasmodium genetic analysis and included 40 available tools. However, future work could include the following areas (not an exhaustive list!):\n\nTools with applications to mosquito genetics, as long as they are generally within the scope of PGEforge (i.e. Plasmodium genomic epidemiology tools)\nBioinformatic pre-processing tools/pipelines, such as variant calling and quality filters\nTools that are not specifically engineered for Plasmodium but can be applied to Plasmodiumgenetic data, such as more generic population genetics tools that estimate metrics such as F-statistics, extended haplotype homozygosity, etc",
+    "objectID": "website_docs/how_to_contribute.html#add-tool-to-landscaping-and-software-standards-matrices",
+    "href": "website_docs/how_to_contribute.html#add-tool-to-landscaping-and-software-standards-matrices",
+    "title": "Get involved",
+    "section": "Add tool to landscaping and software standards matrices",
+    "text": "Add tool to landscaping and software standards matrices\nLandscaping, documenting and benchmarking available Plasmodium genomic data analysis tools and any tools within the realm of Plasmodium genomic epidemiology (PGE) will require continuous updating and curation. As new tools become available, they need to be assessed and integrated into our existing framework. While we have made significant progress in identifying, documenting and evaluating tools commonly applied to Plasmodium genetic data, the tool landscaping and evaluation against software standards is not exhaustive. For example, our initial efforts focused on tools for downstream Plasmodium genetic analysis, specifically targeting tools that extract signals from already processed data and focusing only on tools applicable P. falciparum and P. vivax. In terms of tool evaluation, we focused our efforts on evaluating the tools for which resources were developed in the tutorials section. Other types of tools could also be included.\n\n\nSo far, PGEforge hosts a landscaping matrix of 40 identified tools, full documentation and evaluation of 17 tools, and complete resources (summary documents, installation instructions, and fully-worked through tutorials) developed for 11 tools.\nIn order to ensure this ‘live document’ remains up-to-date, we encourage contributions to the following areas:\n\nUpdating the documentation and filling in the gaps for remaining tools in the landscaping matrix\nEvaluating remaining tools based on software standards (these tools are highlighted in grey in the overview by tools based on software standards)\nUpdating tool scores against software standards if developers release tool updates\nAdd a new tool to landscaping and software standard matrices\n\nTo contribute to any of these areas, there are two ways to do this depending on your comfort level with using GitHub and R.\n\n\nDon’t forget to also add yourself as a contributor!\n\nDownload the relevant .csv files and edit them locally. Then open an issue on Github and attach your updated .csv files. The location of the files are described below:\n\n\nMMS_software_landscaping.csv: this is the tool landscaping matrix.\nTools_to_standards.csv: this is the evaluation of each tool with respect to the objective software standards. Please make sure you follow the evaluation criteria rubric when you score each of the criteria.\n\nPlease ensure you only modify the relevant cells or add new rows as needed\n\nFollow the Github contributor guidelines to create your own branch and PR your changes directly. Make sure you:\n\n\nAdd your headshot photo to the website_docs/img/people folder\nAdd your name in alphabetical order to the website_docs/contributors.qmd and reference your photo by using the following code ![](img/people/yourname.jpeg){fig-align=\"left\" width=\"100px\"}.",
     "crumbs": [
       "How to contribute",
-      "Future work"
+      "Get involved"
     ]
   },
   {
-    "objectID": "website_docs/future_work.html#thank-you",
-    "href": "website_docs/future_work.html#thank-you",
-    "title": "What’s in store for the future?",
+    "objectID": "website_docs/how_to_contribute.html#develop-resources-for-a-tool",
+    "href": "website_docs/how_to_contribute.html#develop-resources-for-a-tool",
+    "title": "Get involved",
+    "section": "Develop resources for a tool",
+    "text": "Develop resources for a tool\nIf you have developed a new Plasmodium genomic data analysis tool or identified a tool that is missing tutorial resources, you can develop them and contribute them to PGEforge! Follow these steps to contribute:\n\n\nDon’t forget to also add yourself as a contributor!\nStep 1: In PGEforge we focus on Plasmodium genomic data analysis tools. The tool should be within the scope of Plasmodium genomic epidemiology data analysis.\nStep 2: Take a look at the tool landscaping in case we have already evaluated that specific tool. In some instances, we opted to not develop tutorial resources for tools where there was difficulty installing and running the software, run-time errors, or if the tool was clearly superseded by more recent tools. You will find more details in the tool landscaping. If you identify a tool that is not in the landscaping matrix, please add it.\nStep 3: If you have reached this point and have found a tool that is missing from PGEforge, great! After adding it to the landscaping and software standards matrices you can develop the tool resources. We provide all the templates that you need to get started. For every tool, we develop the following resources:\n\nSummary Document: Provide an overview of the tool, including its main purpose, use cases, license, code repository, relevant publications, and citation details. Fill in these details in the template .csv file and then “Render” the accompanying .qmd file to display the information in a nicely formatted table.\nInstallation Instructions: Write clear, step-by-step instructions for installing the tool, ensuring it is accessible to users with varying technical skills. If the tool is an R package and not already in the PlasmoGenEpi R-universe, please let us know! Otherwise, we strongly suggest you instruct users to install from R-universe.\nFully Worked Tutorials: Develop comprehensive tutorials that guide users through the entire process of using the tool to perform a specific analysis, from data import to interpretation of results. PGEforge hosts both empirical and simulated canonical datasets for the commonly used data input formats. We strongly encourage you to use these when you develop these tutorials as this ensures that they are fully reproducible.\n\nYou can find the templates for all of these documents in our Github repository and example tutorials in the Tutorials section.\nPlease make sure to follow our GitHub contribution guidelines.",
+    "crumbs": [
+      "How to contribute",
+      "Get involved"
+    ]
+  },
+  {
+    "objectID": "website_docs/how_to_contribute.html#proposed-governance-of-benchmarking",
+    "href": "website_docs/how_to_contribute.html#proposed-governance-of-benchmarking",
+    "title": "Get involved",
+    "section": "Proposed governance of benchmarking",
+    "text": "Proposed governance of benchmarking\nThis is a proposal for how benchmarking contributions are reviewed. It is open for comment and can be changed under community guidance.\nBenchmarking would have core maintainers. Anyone can open a pull request that benchmarks a tool. The contributor does not have to be an author of that tool.\nA benchmarking pull request needs two reviews before it is accepted. One review must be from a core maintainer. The second review can be from a core maintainer or from anyone else.\nYou become a core maintainer once a set of benchmarking results you contributed has been accepted, or once you have reviewed two other people’s benchmarking.",
+    "crumbs": [
+      "How to contribute",
+      "Get involved"
+    ]
+  },
+  {
+    "objectID": "website_docs/how_to_contribute.html#add-yourself-as-a-contributor",
+    "href": "website_docs/how_to_contribute.html#add-yourself-as-a-contributor",
+    "title": "Get involved",
+    "section": "Add yourself as a contributor",
+    "text": "Add yourself as a contributor\nEveryone who contributes to PGEforge is listed as a contributor.\nThere are two ways to do this:\n\nOpen an issue on Github and make sure you include the following information so we can add you to the contributors list:\n\n\nFull name\nAffiliations\nHeadshot photo\n\n\nFollow the Github contributor guidelines to create your own branch and PR your changes directly. Make sure you:\n\n\nAdd your headshot photo to the website_docs/img/people folder\nAdd your name in alphabetical order to the website_docs/contributors.qmd and reference your photo by using the following code ![](img/people/yourname.jpeg){fig-align=\"left\" width=\"100px\"}.",
+    "crumbs": [
+      "How to contribute",
+      "Get involved"
+    ]
+  },
+  {
+    "objectID": "website_docs/how_to_contribute.html#contributing-guidelines-for-github",
+    "href": "website_docs/how_to_contribute.html#contributing-guidelines-for-github",
+    "title": "Get involved",
+    "section": "Contributing guidelines for GitHub",
+    "text": "Contributing guidelines for GitHub\nTo ensure a smooth and efficient collaboration process, please follow these guidelines when contributing to our GitHub repository:\n\nCreate a New Branch: Start by creating a new branch from the develop branch. This keeps your changes separate until they are ready to be reviewed and merged.\nPull Request (PR) for Review: Once you have made your changes, create a PR into the develop branch. Our team will review your PR and provide feedback or approve it for merging. Never make any changes to the main branch, and please always PR into develop.",
+    "crumbs": [
+      "How to contribute",
+      "Get involved"
+    ]
+  },
+  {
+    "objectID": "website_docs/how_to_contribute.html#thank-you",
+    "href": "website_docs/how_to_contribute.html#thank-you",
+    "title": "Get involved",
     "section": "Thank you!",
     "text": "Thank you!\nThank you for your interest in contributing to PGEforge. Your efforts help us build a stronger, more inclusive research community making Plasmodium genomic analysis accessible to all!",
     "crumbs": [
       "How to contribute",
-      "Future work"
+      "Get involved"
     ]
   },
   {
-    "objectID": "website_docs/implemented_pipelines.html",
-    "href": "website_docs/implemented_pipelines.html",
-    "title": "Implemented pipelines",
+    "objectID": "website_docs/how_to_contribute.html#community-rules",
+    "href": "website_docs/how_to_contribute.html#community-rules",
+    "title": "Get involved",
+    "section": "Community rules",
+    "text": "Community rules\nPGEforge is dedicated to creating an inclusive, respectful, and engaging community. We believe in open collaboration and active participation, empowering each other to share and gain knowledge, resources, and opportunities as a community. We believe in the benefits of a wide range of perspectives, experiences and ideas. We welcome contributions from everyone who shares our goals and wants to contribute, regardless of age, gender identity, sexual orientation, disability, ethnicity, nationality, race, religion, education, level of experience, career stage, or socioeconomic status. PGEforge aims to foster a harassment-free experience for everyone and expects all contributors to demonstrate empathy, kindness, and respect, and to engage constructively with differing viewpoints. Unacceptable behaviors, including harassment, discriminatory language, and personal attacks, will not be tolerated. By fostering a positive and inclusive community, we aim to empower everyone to contribute and collaborate effectively to a vibrant and growing PGEforge community.",
+    "crumbs": [
+      "How to contribute",
+      "Get involved"
+    ]
+  },
+  {
+    "objectID": "website_docs/radish23.html",
+    "href": "website_docs/radish23.html",
+    "title": "RADISH23",
     "section": "",
-    "text": "These are analysis workflows that can be run now, or that are in development. These pipelines are assembled from tools described on this website. Multiple tools are available for most steps. Default tool choices are guided by the benchmarking.",
+    "text": "The Reproducibility, Accessibility, Documentation and Inter-operability Standards Hackathon (RADISH23), organised by Bob Verity, Shazia Ruybal-Pesántez, Bryan Greenhouse and Amy Wesolowski took place at Johns Hopkins Bloomberg School of Public Health in Baltimore, USA from 11-14th December 2023, with 16 participants from 11 institutions.\n\n\n\n\n\nA cute radish\n\n\n For more details on RADISH23 attendees and contributors to PGEforge, see the Contributors page",
     "crumbs": [
-      "Analysis workflows",
-      "Implemented pipelines"
+      "How to contribute",
+      "Events and meetings",
+      "RADISH23 Hackathon"
     ]
   },
   {
-    "objectID": "website_docs/implemented_pipelines.html#drug-resistance",
-    "href": "website_docs/implemented_pipelines.html#drug-resistance",
-    "title": "Implemented pipelines",
-    "section": "Drug resistance",
-    "text": "Drug resistance\nA drug resistance pipeline is available on nf-core as nf-core/plasmodiumdrugres. This pipeline estimates allele frequencies and prevalences at both single-locus and multi-locus levels. Microhaplotype data are taken as input and can be supplied in the form of an allele table or a PMO file.\nA version of this pipeline is also available on Terra. The pipeline can be loaded into a workspace and run there, although there is not a featured workspace yet. Reach out to Kathryn Murie if you would like help trying it out on Terra before it is publically available in a workspace.",
+    "objectID": "website_docs/radish23.html#background",
+    "href": "website_docs/radish23.html#background",
+    "title": "RADISH23",
+    "section": "",
+    "text": "The Reproducibility, Accessibility, Documentation and Inter-operability Standards Hackathon (RADISH23), organised by Bob Verity, Shazia Ruybal-Pesántez, Bryan Greenhouse and Amy Wesolowski took place at Johns Hopkins Bloomberg School of Public Health in Baltimore, USA from 11-14th December 2023, with 16 participants from 11 institutions.\n\n\n\n\n\nA cute radish\n\n\n For more details on RADISH23 attendees and contributors to PGEforge, see the Contributors page",
     "crumbs": [
-      "Analysis workflows",
-      "Implemented pipelines"
+      "How to contribute",
+      "Events and meetings",
+      "RADISH23 Hackathon"
     ]
   },
   {
-    "objectID": "website_docs/implemented_pipelines.html#population-genetics",
-    "href": "website_docs/implemented_pipelines.html#population-genetics",
-    "title": "Implemented pipelines",
-    "section": "Population genetics",
-    "text": "Population genetics\nA population genetics pipeline has been proposed and approved by nf-core. It is under development. Stay tuned, and reach out to Kathryn Murie if you would like to try out a pre-release version.",
+    "objectID": "website_docs/radish23.html#main-aims",
+    "href": "website_docs/radish23.html#main-aims",
+    "title": "RADISH23",
+    "section": "Main aims",
+    "text": "Main aims\nOur aim was to take the wide range of software tools in malaria genomic epidemiology and create community resources so that more people can use them more reliably. Over the course of 4 days, we began creating a systematic framework for analysis by curating existing software tools, identifying the gaps in commonly used tools, in addition to having broader discussions about standardizing software practices.\nOne of our main aims to create community resources that allowed anyone with basic computer skills to be able to run common Plasmodium genetic analyses locally. By framing this work within the wider context of use-cases, we made progress towards harmonizing which tools need to be chained together to answer specific questions relevant to malaria control as part of well-defined and flexible workflows.",
     "crumbs": [
-      "Analysis workflows",
-      "Implemented pipelines"
+      "How to contribute",
+      "Events and meetings",
+      "RADISH23 Hackathon"
+    ]
+  },
+  {
+    "objectID": "website_docs/radish23.html#outputs",
+    "href": "website_docs/radish23.html#outputs",
+    "title": "RADISH23",
+    "section": "Outputs",
+    "text": "Outputs\nThe event was primarily coding-based and hands-on with the aim that the materials developed for each tool will allow an end-user to go from installation of the tool on their local machine to analysis using the standardized datasets we compiled.\n\n\n\nPrior to the hackathon, we carried out a scoping/landscaping exercise to identify all available analysis tools and evaluated them against a set of software standards, identifying those that are superseded or relegated and those we would prioritize during the hackathon. With those priority tools in mind, comprehensive guides were developed for the tools, including summary documents, installation aids and tutorials.\nIn addition, we compiled simulated and empirical datasets of genomic data in common formats required as input for the various tools to allow reproducibility for end-users running the tutorials and for future uses.\nAlongside the coding tasks, there were several small break-out sessions where participants defined malaria genomic surveillance data analysis use cases and sketched workflows for each of them, including functionality requirements and mapping these functionalities to available tools.",
+    "crumbs": [
+      "How to contribute",
+      "Events and meetings",
+      "RADISH23 Hackathon"
     ]
   },
   {
@@ -2890,9 +2930,21 @@
   {
     "objectID": "tutorials/SNP-slice/analysis.html",
     "href": "tutorials/SNP-slice/analysis.html",
-    "title": "Give this whatever name you want",
+    "title": "SNP-slice analysis using snp.slicer",
     "section": "",
-    "text": "These headings are placeholders, but you may want to start by giving a brief description of which data you will use. Remember you can point to the main Data tab for further details.\nRemember to load any packages, including the tool that you are working on:\n\nlibrary(tidyverse)\nlibrary(here)",
+    "text": "This tutorial estimates complexity of infection (COI) and multi-locus allele frequencies with SNP-Slice. The algorithm is from Ju, Liu, and He (2024). Their original repository is a set of scripts rather than an R package, and those scripts are difficult to install and run.\nThe example uses snp.slicer, an R package that implements that algorithm. Install it with the installation instructions before running the code below.\n\nlibrary(tidyverse)\nlibrary(here)\nlibrary(vcfR)\nlibrary(snp.slicer)\nlibrary(kableExtra)",
+    "crumbs": [
+      "Tool resources",
+      "SNP-slice",
+      "Analyze data with `SNP-slice`"
+    ]
+  },
+  {
+    "objectID": "tutorials/SNP-slice/analysis.html#introduction",
+    "href": "tutorials/SNP-slice/analysis.html#introduction",
+    "title": "SNP-slice analysis using snp.slicer",
+    "section": "",
+    "text": "This tutorial estimates complexity of infection (COI) and multi-locus allele frequencies with SNP-Slice. The algorithm is from Ju, Liu, and He (2024). Their original repository is a set of scripts rather than an R package, and those scripts are difficult to install and run.\nThe example uses snp.slicer, an R package that implements that algorithm. Install it with the installation instructions before running the code below.\n\nlibrary(tidyverse)\nlibrary(here)\nlibrary(vcfR)\nlibrary(snp.slicer)\nlibrary(kableExtra)",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -2902,9 +2954,9 @@
   {
     "objectID": "tutorials/SNP-slice/analysis.html#the-data",
     "href": "tutorials/SNP-slice/analysis.html#the-data",
-    "title": "Give this whatever name you want",
-    "section": "",
-    "text": "These headings are placeholders, but you may want to start by giving a brief description of which data you will use. Remember you can point to the main Data tab for further details.\nRemember to load any packages, including the tool that you are working on:\n\nlibrary(tidyverse)\nlibrary(here)",
+    "title": "SNP-slice analysis using snp.slicer",
+    "section": "The data",
+    "text": "The data\nThe data are the simulated sanger 100-SNP barcode: 100 polyclonal infections, 50 drawn from Bangladesh and 50 from Ghana. The file is described with the other SNP barcode data.\nsnp_slice() reads a data frame with one row per observed allele:\n\nspecimen_id: sample name\ntarget_id: SNP name\ntarget_value: allele code\ntarget_count: read count for that allele\n\nThe VCF stores allelic depth in FORMAT/AD. The two numbers are the reference-allele count and the alternate-allele count. Those become target_value \"0\" and \"1\".\n\nvcf_data &lt;- read.vcfR(\n  here::here(\"data/snp_barcode/SpotMalariapfPanel_simData_sanger100.vcf.gz\")\n)\n\nScanning file to determine attributes.\nFile attributes:\n  meta lines: 76\n  header_line: 77\n  variant count: 100\n  column count: 109\n\nMeta line 76 read in.\nAll meta lines processed.\ngt matrix initialized.\nCharacter matrix gt created.\n  Character matrix gt rows: 100\n  Character matrix gt cols: 109\n  skip: 0\n  nrows: 100\n  row_num: 0\n\nProcessed variant: 100\nAll variants processed\n\ncounts_raw &lt;- t(vcfR::extract.gt(vcf_data, element = \"AD\"))\n\nread0 &lt;- vcfR::masplit(\n  counts_raw, record = 1, sort = FALSE, decreasing = FALSE\n) |&gt;\n  as.data.frame() |&gt;\n  rownames_to_column(var = \"specimen_id\") |&gt;\n  pivot_longer(\n    cols = -specimen_id,\n    names_to = \"target_id\",\n    values_to = \"target_count\"\n  ) |&gt;\n  mutate(target_value = \"0\")\n\nread1 &lt;- vcfR::masplit(\n  counts_raw, record = 2, sort = FALSE, decreasing = FALSE\n) |&gt;\n  as.data.frame() |&gt;\n  rownames_to_column(var = \"specimen_id\") |&gt;\n  pivot_longer(\n    cols = -specimen_id,\n    names_to = \"target_id\",\n    values_to = \"target_count\"\n  ) |&gt;\n  mutate(target_value = \"1\")\n\nsnpslice_data &lt;- rbind(read0, read1) |&gt;\n  arrange(specimen_id, target_id)\n\nsnpslice_data |&gt;\n  slice_head(n = 6) |&gt;\n  kable() |&gt;\n  kable_styling(bootstrap_options = c(\"striped\", \"hover\", \"condensed\"))\n\n\n\n\nspecimen_id\ntarget_id\ntarget_count\ntarget_value\n\n\n\n\nBangladesh-01\nPf3D7_01_v3_145515\n7569\n0\n\n\nBangladesh-01\nPf3D7_01_v3_145515\n1977\n1\n\n\nBangladesh-01\nPf3D7_01_v3_179347\n1971\n0\n\n\nBangladesh-01\nPf3D7_01_v3_179347\n8154\n1\n\n\nBangladesh-01\nPf3D7_01_v3_180554\n8998\n0\n\n\nBangladesh-01\nPf3D7_01_v3_180554\n1973\n1",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -2912,11 +2964,35 @@
     ]
   },
   {
-    "objectID": "tutorials/SNP-slice/analysis.html#first-analysis-section",
-    "href": "tutorials/SNP-slice/analysis.html#first-analysis-section",
-    "title": "Give this whatever name you want",
-    "section": "First analysis section",
-    "text": "First analysis section\nMake as many sections as you need. Try to break long documents out over multiple pages.",
+    "objectID": "tutorials/SNP-slice/analysis.html#run-snp-slice",
+    "href": "tutorials/SNP-slice/analysis.html#run-snp-slice",
+    "title": "SNP-slice analysis using snp.slicer",
+    "section": "Run SNP-Slice",
+    "text": "Run SNP-Slice\nsnp_slice() fits the model by MCMC. The default keeps 10,000 samples after burn-in. This page uses n_sample = 100 so the example finishes quickly. Read the summary it prints: a short chain often has not converged, and those estimates are only there to show the output. Use the default n_sample for an analysis you will interpret.\nmodel = \"negative_binomial\" uses the read counts. seed makes this short run repeatable.\n\nrun &lt;- snp_slice(\n  snpslice_data,\n  model = \"negative_binomial\",\n  n_sample = 100,\n  seed = 1,\n  verbose = FALSE\n)\n\nsummary(run)\n\nSNP-Slice Results Summary\n========================\n\nModel: negative_binomial \nData dimensions: 100 hosts x 100 SNPs\nData type: read_counts \n\nResults:\n- Number of strains identified: 121 \n- Number of hosts: 100 \n- Multiplicity of infection (MOI):\n  - Mean MOI: 15.45 \n  - Median MOI: 15 \n  - Range: 11 - 24 \n  - Single infections: 0 ( 0 %)\n  - Mixed infections: 100 ( 100 %)\n\nConvergence:\n- Iterations run: 150 \n- Samples retained (post-burn-in): 100 \n- Gap Converged: No \n- Final log posterior: -5801308 \n- MAP log posterior: -5801266 \n- Final k*: 121 \n- MAP k*: 121",
+    "crumbs": [
+      "Tool resources",
+      "SNP-slice",
+      "Analyze data with `SNP-slice`"
+    ]
+  },
+  {
+    "objectID": "tutorials/SNP-slice/analysis.html#multi-locus-allele-frequencies",
+    "href": "tutorials/SNP-slice/analysis.html#multi-locus-allele-frequencies",
+    "title": "SNP-slice analysis using snp.slicer",
+    "section": "Multi-locus allele frequencies",
+    "text": "Multi-locus allele frequencies\ncalculate_allele_frequencies() treats a set of SNPs as one haplotype. Each row is one haplotype across the SNPs you name, in that order. In the allele string, 0 is the reference allele and 1 is the alternate allele. frequency is the proportion of inferred parasite strains that carry that haplotype, and the frequencies sum to 1.\nThe default estimate is the final sample of the chain. Set estimate = \"posterior\" and rerun snp_slice() with store_mcmc = TRUE when you want a credible interval. That needs a longer chain than the one above.\n\nallele_freqs &lt;- calculate_allele_frequencies(\n  run,\n  c(\"Pf3D7_01_v3_145515\", \"Pf3D7_01_v3_179347\", \"Pf3D7_01_v3_180554\")\n)\n\nallele_freqs |&gt;\n  kable(digits = 3) |&gt;\n  kable_styling(bootstrap_options = c(\"striped\", \"hover\", \"condensed\"))\n\n\n\n\n\nallele\nfrequency\ncount\ntotal_parasites\n\n\n\n\n1\n0&#124;1&#124;0\n0.423\n654\n1545\n\n\n2\n1&#124;1&#124;0\n0.185\n286\n1545\n\n\n5\n0&#124;1&#124;1\n0.129\n200\n1545\n\n\n4\n1&#124;0&#124;0\n0.063\n98\n1545\n\n\n8\n1&#124;0&#124;1\n0.060\n92\n1545\n\n\n3\n0&#124;0&#124;0\n0.052\n80\n1545\n\n\n6\n1&#124;1&#124;1\n0.047\n73\n1545\n\n\n7\n0&#124;0&#124;1\n0.040\n62\n1545",
+    "crumbs": [
+      "Tool resources",
+      "SNP-slice",
+      "Analyze data with `SNP-slice`"
+    ]
+  },
+  {
+    "objectID": "tutorials/SNP-slice/analysis.html#complexity-of-infection",
+    "href": "tutorials/SNP-slice/analysis.html#complexity-of-infection",
+    "title": "SNP-slice analysis using snp.slicer",
+    "section": "Complexity of infection",
+    "text": "Complexity of infection\ncalculate_individual_coi() returns one COI per specimen from that same final sample. The uncertainty columns are empty for a point estimate. They are filled when estimate = \"posterior\" and the MCMC samples were stored.\n\ncoi &lt;- calculate_individual_coi(run)\n\ncoi |&gt;\n  slice_head(n = 6) |&gt;\n  kable(digits = 2) |&gt;\n  kable_styling(bootstrap_options = c(\"striped\", \"hover\", \"condensed\"))\n\n\n\n\nhost_index\nhost_id\ncoi_estimate\ncoi_sd\ncoi_lower\ncoi_upper\n\n\n\n\n1\nBangladesh-01\n13\nNA\nNA\nNA\n\n\n2\nBangladesh-02\n13\nNA\nNA\nNA\n\n\n3\nBangladesh-03\n12\nNA\nNA\nNA\n\n\n4\nBangladesh-04\n14\nNA\nNA\nNA\n\n\n5\nBangladesh-05\n18\nNA\nNA\nNA\n\n\n6\nBangladesh-06\n13\nNA\nNA\nNA\n\n\n\n\n\n\nggplot(coi, aes(x = coi_estimate)) +\n  geom_histogram(binwidth = 1, color = \"white\", fill = \"#325b74\") +\n  theme_linedraw() +\n  labs(x = \"COI\", y = \"Samples\")",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -2926,9 +3002,9 @@
   {
     "objectID": "tutorials/SNP-slice/analysis.html#summary",
     "href": "tutorials/SNP-slice/analysis.html#summary",
-    "title": "Give this whatever name you want",
+    "title": "SNP-slice analysis using snp.slicer",
     "section": "Summary",
-    "text": "Summary\nIt’s a good idea to round off with a summary of what we did.\nPS, note that the name of the tutorial on the PGEforge website can be whatever you want - it does not have to match the name of this tutorial.",
+    "text": "Summary\nsnp.slicer runs the SNP-Slice algorithm of Ju, Liu, and He on a table of allele read counts. This example estimated COI for each simulated infection and the frequency of haplotypes across three barcode SNPs. Cite the Bioinformatics paper for the method. The original scripts remain in nianqiaoju/snp-slice.",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -2938,21 +3014,9 @@
   {
     "objectID": "tutorials/SNP-slice/installation.html",
     "href": "tutorials/SNP-slice/installation.html",
-    "title": "Installing (tool name)",
+    "title": "Installing snp.slicer",
     "section": "",
-    "text": "Short explanation. For most tools we will use Max’s plasmogenepi.r-universe, which greatly simplifies installation. For other tools, please list the steps as needed.",
-    "crumbs": [
-      "Tool resources",
-      "SNP-slice",
-      "Installation"
-    ]
-  },
-  {
-    "objectID": "tutorials/SNP-slice/installation.html#step-n-what-to-do",
-    "href": "tutorials/SNP-slice/installation.html#step-n-what-to-do",
-    "title": "Installing (tool name)",
-    "section": "",
-    "text": "Short explanation. For most tools we will use Max’s plasmogenepi.r-universe, which greatly simplifies installation. For other tools, please list the steps as needed.",
+    "text": "SNP-Slice was published as a set of analysis scripts in the original repository. Those scripts are not an R package, and getting them installed and running is difficult. snp.slicer is the R package implementation of that algorithm. This tutorial uses snp.slicer.\nThe package is on the plasmogenepi.r-universe. Install it with:\n\ninstall.packages(\n  \"snp.slicer\",\n  repos = c(\n    \"https://plasmogenepi.r-universe.dev\",\n    \"https://cloud.r-project.org\"\n  )\n)\n\n\n\n\n Back to top",
     "crumbs": [
       "Tool resources",
       "SNP-slice",
@@ -3404,14 +3468,24 @@
     "href": "tutorials/isoRelate/isoRelate_installation.html",
     "title": "Installing isoRelate",
     "section": "",
-    "text": "plasmogenepi.r-universe plasmogenepi.r-universe, greatly simplifies package installation.\nTo install isoRelate, use the following:\n\n# Install isoRelate in R:\ninstall.packages('isoRelate', repos = c('https://plasmogenepi.r-universe.dev', 'https://cloud.r-project.org'))\n\nAssuming all has been installed correctly with no errors, now load the package in RStudio:\n\nlibrary(isoRelate)"
+    "text": "plasmogenepi.r-universe plasmogenepi.r-universe, greatly simplifies package installation.\nTo install isoRelate, use the following:\n\n# Install isoRelate in R:\ninstall.packages('isoRelate', repos = c('https://plasmogenepi.r-universe.dev', 'https://cloud.r-project.org'))\n\nAssuming all has been installed correctly with no errors, now load the package in RStudio:\n\nlibrary(isoRelate)",
+    "crumbs": [
+      "Tool resources",
+      "isoRelate",
+      "Installation"
+    ]
   },
   {
     "objectID": "tutorials/isoRelate/isoRelate_installation.html#step-1-use-plasmogenepi.r-universe-installaion",
     "href": "tutorials/isoRelate/isoRelate_installation.html#step-1-use-plasmogenepi.r-universe-installaion",
     "title": "Installing isoRelate",
     "section": "",
-    "text": "plasmogenepi.r-universe plasmogenepi.r-universe, greatly simplifies package installation.\nTo install isoRelate, use the following:\n\n# Install isoRelate in R:\ninstall.packages('isoRelate', repos = c('https://plasmogenepi.r-universe.dev', 'https://cloud.r-project.org'))\n\nAssuming all has been installed correctly with no errors, now load the package in RStudio:\n\nlibrary(isoRelate)"
+    "text": "plasmogenepi.r-universe plasmogenepi.r-universe, greatly simplifies package installation.\nTo install isoRelate, use the following:\n\n# Install isoRelate in R:\ninstall.packages('isoRelate', repos = c('https://plasmogenepi.r-universe.dev', 'https://cloud.r-project.org'))\n\nAssuming all has been installed correctly with no errors, now load the package in RStudio:\n\nlibrary(isoRelate)",
+    "crumbs": [
+      "Tool resources",
+      "isoRelate",
+      "Installation"
+    ]
   },
   {
     "objectID": "tutorials/malariaem/installation.html",
