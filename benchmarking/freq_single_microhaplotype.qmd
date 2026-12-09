@@ -21,6 +21,10 @@ mhap_freq <- microhap_results()
 ```
 
 ```{r}
+param_kable(mhap_freq)
+```
+
+```{r}
 #| fig-cap: "Estimated frequency versus simulated frequency. The line is equality."
 #| fig-width: 8
 #| fig-height: 8
