@@ -27,6 +27,10 @@ mixed <- multi_locus_results("mixed")
 ## Biallelic groups
 
 ```{r}
+param_kable(biallelic)
+```
+
+```{r}
 #| fig-cap: "Estimated frequency versus simulated frequency after the 1% filter. The line is equality."
 #| fig-width: 8
 #| fig-height: 8
@@ -56,6 +60,10 @@ knitr::kable(
 ```
 
 ## Drug-resistance groups
+
+```{r}
+param_kable(drug)
+```
 
 ```{r}
 #| fig-cap: "Estimated frequency versus simulated frequency after the 1% filter. The line is equality."

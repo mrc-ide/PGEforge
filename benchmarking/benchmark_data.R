@@ -249,6 +249,262 @@ winner_rows <- function(df, winners, preferred = tool_levels) {
     mutate(tool = order_tools(tool, preferred))
 }
 
+bare_paramset <- function(id) sub(" \\([^)]+\\)$", "", as.character(id))
+
+format_param_value <- function(x) {
+  if (is.logical(x)) return(if (isTRUE(x)) "TRUE" else "FALSE")
+  if (is.character(x) && length(x) == 1 && toupper(x) %in% c("TRUE", "FALSE")) {
+    return(toupper(x))
+  }
+  if (is.numeric(x) && length(x) == 1 && is.finite(x)) {
+    if (abs(x - round(x)) < 1e-8) return(sprintf("%d", as.integer(round(x))))
+    text <- sprintf("%.8f", x)
+    text <- sub("0+$", "", text)
+    return(sub("\\.$", "", text))
+  }
+  as.character(x)
+}
+
+param_catalog <- function(panel, tool_dir) {
+  key <- paste("params", panel, tool_dir, sep = "|")
+  if (!is.null(.bench[[key]])) return(.bench[[key]])
+  path <- file.path(panel_dir(panel), tool_dir, "tool_params.json")
+  if (!file.exists(path)) stop("Parameter file not found: ", path)
+  raw <- jsonlite::fromJSON(path, simplifyDataFrame = FALSE)
+  catalog <- lapply(raw, function(item) {
+    fields <- item$paramset
+    if (is.null(fields)) fields <- list()
+    if (!is.null(item$loci_groups)) fields$loci_groups <- item$loci_groups
+    fields
+  })
+  names(catalog) <- vapply(raw, function(item) item$paramset_id, character(1))
+  .bench[[key]] <- catalog
+  catalog
+}
+
+# PGEcore exec name, benchmark directory, required file arguments, and the
+# flags that correspond to entries in tool_params.json.
+pgecore_specs <- list(
+  coi = list(
+    "Naive COI" = list(
+      exec = "estimate_coi_naive", dir = "naive_coi",
+      inputs = c("--allele_table allele_table.tsv", "--output coi.tsv"),
+      flags = c("method", "integer_threshold", "quantile_threshold")
+    ),
+    "MOIRE" = list(
+      exec = "moire_wrapper", dir = "MOIRE",
+      inputs = c("--allele_table allele_table.tsv", "--coi_output coi.tsv"),
+      flags = c("allow_relatedness", "r_alpha", "r_beta", "threads", "burnin", "samples_per_chain", "thin")
+    ),
+    "TheREALMcCOIL" = list(
+      exec = "THEREALMcCOIL_wrapper", dir = "THEREALMcCOIL",
+      inputs = c("--snp_calls snp_calls.tsv", "--coi_output coi.tsv", "--slaf_output slaf.tsv"),
+      flags = c("model", "err_method", "threshold_ind", "threshold_site", "maxCOI", "totalrun", "burnin")
+    ),
+    "coiaf" = list(
+      exec = "coiaf_wrapper", dir = "coiaf",
+      inputs = c("--snp_calls snp_calls.tsv", "--output coi.tsv"),
+      flags = c("seq_error", "max_coi")
+    ),
+    "SNP-slice" = list(
+      exec = "snpslice_wrapper", dir = "SNPSlice",
+      inputs = c("--allele_table allele_table.tsv", "--coi_output coi.tsv"),
+      flags = c("model", "loci_limit", "alpha", "rho", "gap", "dict_prior", "loci_groups")
+    )
+  ),
+  ecoi = list(
+    "MOIRE" = list(
+      exec = "moire_wrapper", dir = "MOIRE",
+      inputs = c("--allele_table allele_table.tsv", "--effective_coi_output effective_coi.tsv"),
+      flags = c("allow_relatedness", "r_alpha", "r_beta", "threads", "burnin", "samples_per_chain", "thin")
+    )
+  ),
+  slaf = list(
+    "Naive single-locus allele frequency" = list(
+      exec = "estimate_allele_frequency_naive", dir = "naive_slaf",
+      inputs = c("--aa_calls aa_calls.tsv", "--output allele_frequency.tsv"),
+      flags = "method"
+    ),
+    "Incomplete data model" = list(
+      exec = "IDM_wrapper", dir = "IDM",
+      inputs = c("--aa_calls aa_calls.tsv", "--slaf_output slaf.tsv"),
+      flags = c("model", "lambda_initial", "eps_initial")
+    ),
+    "dcifer" = list(
+      exec = "dcifer_slaf_wrapper", dir = "dcifer_slaf_from_mhap_freqs",
+      inputs = c("--allele_table allele_table.tsv", "--slaf_output microhap_frequencies.tsv"),
+      flags = c("coi_lrank", "qstart", "tol"),
+      follow = c(
+        "exec/slaf_from_mhaps_freqs",
+        "--mhaps_slaf microhap_frequencies.tsv",
+        "--loci_of_interest_per_microhaps loci_of_interest_per_microhaps.tsv",
+        "--slaf_output slaf.tsv"
+      )
+    )
+  ),
+  mhap = list(
+    "MOIRE" = list(
+      exec = "moire_wrapper", dir = "MOIRE",
+      inputs = c("--allele_table allele_table.tsv", "--allele_freq_output allele_frequencies.tsv"),
+      flags = c("allow_relatedness", "r_alpha", "r_beta", "threads", "burnin", "samples_per_chain", "thin")
+    ),
+    "dcifer" = list(
+      exec = "dcifer_slaf_wrapper", dir = "dcifer_mhap_freqs",
+      inputs = c("--allele_table allele_table.tsv", "--slaf_output microhap_frequencies.tsv"),
+      flags = c("coi_lrank", "qstart", "tol")
+    ),
+    "Naive microhaplotype frequency" = list(
+      exec = "estimate_allele_frequency_naive", dir = "naive_mhap_freqs",
+      inputs = c("--allele_table allele_table.tsv", "--output microhap_frequencies.tsv"),
+      flags = "method"
+    )
+  ),
+  mlaf = list(
+    "Naive multi-locus frequency" = list(
+      exec = "multilocus_prevfreq_naive", dir = "naive_mlafp",
+      inputs = c("--aa_calls aa_calls.tsv", "--output mlafp.tsv"),
+      flags = c("method", "wsaf_cut_off", "loci_groups")
+    ),
+    "FreqEstimationModel" = list(
+      exec = "FreqEstimationModel_wrapper", dir = "FEM",
+      inputs = c("--aa_calls aa_calls.tsv", "--mlaf_output mlaf.tsv"),
+      flags = c("coi", "moi_max", "no_traces_preburnin", "thinning_interval", "threads", "loci_groups")
+    ),
+    "MultiLociBiallelicModel" = list(
+      exec = "MultiLociBiallelicModel_wrapper", dir = "MLBM",
+      inputs = c("--aa_calls aa_calls.tsv", "--mlaf_output mlaf.tsv"),
+      flags = c("aa_sample_occurence_cut_off", "loci_groups")
+    ),
+    "SNP-slice" = list(
+      exec = "snpslice_wrapper", dir = "SNPSlice",
+      inputs = c("--allele_table allele_table.tsv", "--coi_output coi.tsv", "--mlaf_output mlaf.tsv"),
+      flags = c("model", "loci_limit", "alpha", "rho", "gap", "dict_prior", "loci_groups")
+    )
+  )
+)
+
+pgecore_command <- function(spec, fields) {
+  lines <- c(paste0("exec/", spec$exec), spec$inputs)
+  for (flag in spec$flags) {
+    if (is.null(fields[[flag]])) next
+    value <- if (flag == "loci_groups") {
+      "loci_groups.tsv"
+    } else {
+      format_param_value(fields[[flag]])
+    }
+    lines <- c(lines, paste0("--", flag, " ", value))
+  }
+  command <- paste(lines, collapse = " \\\n  ")
+  if (!is.null(spec$follow)) {
+    command <- paste(c(command, "", paste(spec$follow, collapse = " \\\n  ")), collapse = "\n")
+  }
+  command
+}
+
+chosen_param_table <- function(metrics, panel, analysis) {
+  specs <- pgecore_specs[[analysis]]
+  if (is.null(specs)) stop("Unknown PGEcore command group: ", analysis)
+  rows <- lapply(seq_len(nrow(metrics)), function(i) {
+    tool <- metrics$Tool[[i]]
+    spec <- specs[[tool]]
+    if (is.null(spec)) stop("No PGEcore command is defined for ", tool, ".")
+    paramset <- metrics$`Best parameter set`[[i]]
+    catalog <- param_catalog(panel, spec$dir)
+    fields <- catalog[[bare_paramset(paramset)]]
+    if (is.null(fields)) {
+      stop("Parameter set ", paramset, " was not found for ", tool, " on the ", panel, " panel.")
+    }
+    # threads does not change the fitted model. loci_groups is an input file.
+    # Recorded values with no flag, such as dedup_haplotypes, are omitted too.
+    shown_names <- setdiff(names(fields), c("threads", "loci_groups"))
+    shown_names <- intersect(shown_names, spec$flags)
+    shown <- if (length(shown_names)) {
+      vapply(shown_names, function(name) {
+        paste0(name, " = ", format_param_value(fields[[name]]))
+      }, character(1))
+    } else {
+      "\u2014"
+    }
+    data.frame(
+      Tool = tool,
+      `Parameter set` = paramset,
+      Parameters = paste(shown, collapse = "; "),
+      `PGEcore command` = pgecore_command(spec, fields),
+      check.names = FALSE,
+      stringsAsFactors = FALSE
+    )
+  })
+  bind_rows(rows)
+}
+
+html_escape <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+
+param_kable <- function(results) {
+  table <- results$params
+  caption <- paste(
+    "Parameter set chosen for each tool, and the PGEcore command that runs it.",
+    "Input and output file names are examples.",
+    "The parameters are the settings that we found to impact accuracy.",
+    "There may be additional parameters for each tool that were left as the default from the tool."
+  )
+  cells <- lapply(names(table), function(name) {
+    value <- html_escape(as.character(table[[name]]))
+    if (name == "PGEcore command") {
+      value <- sprintf(
+        '<pre class="pge-command"><code>%s</code></pre>',
+        value
+      )
+    }
+    value
+  })
+  header <- paste0(
+    "<th style=\"text-align: left;\">", html_escape(names(table)), "</th>",
+    collapse = ""
+  )
+  widths <- c("14%", "20%", "28%", "38%")
+  colgroup <- paste0(
+    '<colgroup>',
+    paste0('<col style="width: ', widths, ';">', collapse = ""),
+    "</colgroup>"
+  )
+  body <- vapply(seq_len(nrow(table)), function(i) {
+    paste0(
+      "<tr>",
+      paste0(
+        "<td style=\"text-align: left; vertical-align: top;\">",
+        vapply(cells, `[[`, "", i),
+        "</td>",
+        collapse = ""
+      ),
+      "</tr>"
+    )
+  }, "")
+  knitr::asis_output(paste0(
+    "\n```{=html}\n",
+    "<style>",
+    ".pge-params { table-layout: fixed; width: 100%; }",
+    ".pge-params td { overflow-wrap: anywhere; }",
+    ".pge-params pre.pge-command {",
+    "  white-space: pre; overflow-x: auto; overflow-wrap: normal; word-break: normal;",
+    "  max-width: 100%; margin: 0; font-size: 0.85em;",
+    "}",
+    ".pge-params pre.pge-command code {",
+    "  white-space: pre; overflow-wrap: normal; word-break: normal;",
+    "}",
+    "</style>",
+    '<table class="table table-sm table-striped pge-params">',
+    colgroup,
+    "<caption>", html_escape(caption), "</caption>",
+    "<thead><tr>", header, "</tr></thead>",
+    "<tbody>", paste(body, collapse = ""), "</tbody></table>",
+    "\n```\n"
+  ))
+}
+
 sample_coi_results <- function(panel) {
   key <- paste0("sample_results_", panel)
   if (!is.null(.bench[[key]])) return(.bench[[key]])
@@ -303,6 +559,7 @@ sample_coi_results <- function(panel) {
     mutate(truth = factor(as.integer(round(COI)), levels = 1:9))
   out <- list(
     metrics = metrics,
+    params = chosen_param_table(metrics, panel, "coi"),
     ccc_by_pop = ccc_by_pop,
     mae_by_pop = mae_by_pop,
     plot_df = plot_df,
@@ -433,6 +690,7 @@ mean_coi_results <- function(panel) {
   by_cot <- stratum_table(chosen, "cotransmission", "Cotransmission")
   out <- list(
     metrics = metrics,
+    params = chosen_param_table(metrics, panel, "coi"),
     by_mean = by_mean,
     by_cotransmission = by_cot,
     plot_df = chosen,
@@ -560,7 +818,12 @@ ecoi_results <- function(panel) {
     `Mean Bias` = mean(chosen$estimate - chosen$eCOI),
     Samples = nrow(chosen)
   )
-  out <- list(metrics = metrics, plot_df = chosen, panel = panel)
+  out <- list(
+    metrics = metrics,
+    params = chosen_param_table(metrics, panel, "ecoi"),
+    plot_df = chosen,
+    panel = panel
+  )
   .bench[[key]] <- out
   out
 }
@@ -960,6 +1223,7 @@ single_variant_results <- function() {
   out <- prepare_frequency(
     estimates, single_locus_truth(), variant_tool_order, apply_rule = FALSE
   )
+  out$params <- chosen_param_table(out$metrics, "full", "slaf")
   .bench$sl_results <- out
   out
 }
@@ -983,6 +1247,7 @@ microhap_results <- function() {
   out <- prepare_frequency(
     estimates, microhap_truth(), mhap_tool_order, apply_rule = FALSE
   )
+  out$params <- chosen_param_table(out$metrics, "full", "mhap")
   .bench$mh_results <- out
   out
 }
@@ -1018,6 +1283,7 @@ multi_locus_results <- function(kind) {
     select(-aa_n, -full_aas)
   if (!nrow(estimates)) stop("No multi-locus estimates were found for ", kind, ".")
   out <- prepare_frequency(estimates, aas, multi_tool_order)
+  out$params <- chosen_param_table(out$metrics, "full", "mlaf")
   calls <- presence_calls(estimates, aas, out$metrics)
   out$precision_recall <- precision_recall(calls)
   out$precision_recall_filtered <- precision_recall(filter_presence_calls(calls))

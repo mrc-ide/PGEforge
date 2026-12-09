@@ -28,6 +28,10 @@ mini_sample <- sample_coi_results("subselection")
 ## Full panel
 
 ```{r}
+param_kable(full_sample)
+```
+
+```{r}
 #| fig-cap: "COI estimates for all simulated samples with a true COI of 1 through 9. The line is equality, and the vertical axis stops at 15."
 #| fig-width: 8
 #| fig-height: 6.5
@@ -71,6 +75,10 @@ plot_monoclonal(full_sample)
 ```
 
 ## 15-target panel
+
+```{r}
+param_kable(mini_sample)
+```
 
 ```{r}
 #| fig-cap: "COI estimates for all simulated samples with a true COI of 1 through 9. The line is equality, and the vertical axis stops at 15."
